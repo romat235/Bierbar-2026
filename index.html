@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>Getränkekasse &amp; Pfandrechner – Uni-Party &amp; Live-Sync</title>
+    <title>Getränkekasse &amp; Pfandrechner</title>
     <style>
         *, *::before, *::after {
             box-sizing: border-box;
@@ -26,7 +26,7 @@
             line-height: 1.4;
         }
 
-        button, input, select, label, [role="button"] {
+        button, input {
             font-family: inherit;
             touch-action: manipulation;
         }
@@ -47,15 +47,6 @@
             -webkit-user-select: none;
         }
 
-        .hidden {
-            display: none !important;
-        }
-
-        @keyframes pulseDot {
-            0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.45; transform: scale(0.88); }
-        }
-
         /* --- HEADER --- */
         .app-header {
             background-color: #0f172a;
@@ -64,10 +55,10 @@
             top: 0;
             z-index: 30;
             box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
-            padding-top: max(8px, env(safe-area-inset-top));
-            padding-bottom: 8px;
-            padding-left: max(12px, env(safe-area-inset-left));
-            padding-right: max(12px, env(safe-area-inset-right));
+            padding-top: max(10px, env(safe-area-inset-top));
+            padding-bottom: 10px;
+            padding-left: max(14px, env(safe-area-inset-left));
+            padding-right: max(14px, env(safe-area-inset-right));
         }
 
         .header-inner {
@@ -77,14 +68,12 @@
             align-items: center;
             justify-content: space-between;
             gap: 10px;
-            flex-wrap: wrap;
         }
 
         .brand-wrap {
             display: flex;
             align-items: center;
             gap: 10px;
-            min-width: 0;
         }
 
         .brand-icon {
@@ -105,125 +94,12 @@
             font-weight: 900;
             letter-spacing: -0.02em;
             line-height: 1.15;
-            white-space: nowrap;
         }
 
         .brand-subtitle {
             font-size: 11.5px;
             color: #94a3b8;
             margin-top: 1px;
-        }
-
-        .header-controls {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
-        .register-selector {
-            display: inline-flex;
-            align-items: center;
-            background-color: #1e293b;
-            border: 1px solid #334155;
-            border-radius: 12px;
-            padding: 3px;
-            gap: 2px;
-        }
-
-        .reg-pill {
-            min-height: 34px;
-            padding: 4px 10px;
-            border-radius: 9px;
-            font-size: 12px;
-            font-weight: 800;
-            color: #cbd5e1;
-            white-space: nowrap;
-        }
-
-        .reg-pill.active {
-            background-color: #38bdf8;
-            color: #020617;
-        }
-
-        .sync-status-btn {
-            min-height: 36px;
-            padding: 5px 11px;
-            border-radius: 11px;
-            background-color: #1e293b;
-            border: 1px solid #334155;
-            color: #e2e8f0;
-            font-size: 11.5px;
-            font-weight: 800;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            white-space: nowrap;
-            max-width: 280px;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .sync-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background-color: #94a3b8;
-            flex-shrink: 0;
-        }
-
-        .sync-status-btn.live .sync-dot {
-            background-color: #34d399;
-            animation: pulseDot 1.8s infinite ease-in-out;
-        }
-
-        .sync-status-btn.live {
-            border-color: rgba(52, 211, 153, 0.45);
-            color: #a7f3d0;
-        }
-
-        .sync-status-btn.pending .sync-dot {
-            background-color: #fbbf24;
-        }
-
-        .sync-status-btn.pending {
-            border-color: rgba(251, 191, 36, 0.5);
-            color: #fde68a;
-        }
-
-        .sync-status-btn.error .sync-dot {
-            background-color: #fb7185;
-        }
-
-        .sync-status-btn.error {
-            border-color: rgba(251, 113, 133, 0.55);
-            color: #fecdd3;
-        }
-
-        .nav-tabs {
-            display: flex;
-            align-items: center;
-            background-color: #1e293b;
-            padding: 3px;
-            border-radius: 12px;
-            border: 1px solid #334155;
-            gap: 3px;
-            flex-wrap: wrap;
-        }
-
-        .nav-tab {
-            min-height: 36px;
-            padding: 6px 12px;
-            border-radius: 9px;
-            font-size: 12.5px;
-            font-weight: 800;
-            color: #cbd5e1;
-            white-space: nowrap;
-        }
-
-        .nav-tab.active {
-            background-color: #f59e0b;
-            color: #020617;
         }
 
         /* --- LAYOUT --- */
@@ -261,7 +137,6 @@
             align-items: center;
             justify-content: space-between;
             gap: 8px;
-            flex-wrap: wrap;
             margin-bottom: 8px;
         }
 
@@ -304,9 +179,10 @@
             background-color: #ffffff;
             border: 2px solid #e2e8f0;
             border-radius: 15px;
-            padding: 11px 12px;
+            padding: 12px;
             display: flex;
-            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
             gap: 8px;
             box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
             cursor: pointer;
@@ -315,23 +191,6 @@
         .drink-card.has-qty {
             background-color: #fffbeb;
             border-color: #f59e0b;
-        }
-
-        .drink-card.stock-half {
-            background-color: #ffedd5;
-            border-color: #f97316;
-        }
-
-        .drink-card.stock-critical {
-            background-color: #fee2e2;
-            border-color: #dc2626;
-        }
-
-        .drink-row-main {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
         }
 
         .drink-left {
@@ -415,53 +274,6 @@
 
         .step-val.active {
             color: #0f172a;
-        }
-
-        .drink-footer {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 6px;
-            padding-top: 6px;
-            border-top: 1px dashed #cbd5e1;
-            flex-wrap: wrap;
-        }
-
-        .stock-tag {
-            font-size: 11px;
-            font-weight: 800;
-            padding: 2px 7px;
-            border-radius: 6px;
-            background-color: #f1f5f9;
-            color: #334155;
-        }
-
-        .stock-tag.half {
-            background-color: #f97316;
-            color: #ffffff;
-        }
-
-        .stock-tag.critical {
-            background-color: #dc2626;
-            color: #ffffff;
-        }
-
-        .btn-gratis-quick {
-            min-height: 34px;
-            padding: 4px 10px;
-            border-radius: 9px;
-            background-color: #f3e8ff;
-            border: 1px solid #d8b4fe;
-            color: #6b21a8;
-            font-size: 12px;
-            font-weight: 800;
-            margin-left: auto;
-        }
-
-        .btn-gratis-quick.has-items {
-            background-color: #7e22ce;
-            color: #ffffff;
-            border-color: #6b21a8;
         }
 
         .bg-amber { background-color: #f59e0b; }
@@ -563,7 +375,7 @@
             flex-direction: column;
             gap: 12px;
             position: sticky;
-            top: 66px;
+            top: 68px;
         }
 
         @media (max-width: 820px) {
@@ -597,17 +409,17 @@
             color: #0f172a;
         }
 
-        .checkout-reg-tag {
+        .checkout-mode-tag {
             font-size: 11.5px;
-            font-weight: 900;
-            background-color: #e0f2fe;
-            color: #0369a1;
+            font-weight: 800;
+            background-color: #f1f5f9;
+            color: #475569;
             padding: 3px 9px;
             border-radius: 999px;
         }
 
         .cart-list {
-            max-height: 170px;
+            max-height: 190px;
             overflow-y: auto;
             display: flex;
             flex-direction: column;
@@ -753,516 +565,23 @@
             font-size: 15px;
         }
 
-        .btn-book-main {
+        .btn-reset-main {
             width: 100%;
-            min-height: 54px;
+            min-height: 52px;
             border-radius: 14px;
             background-color: #f59e0b;
             border-bottom: 4px solid #d97706;
             color: #020617;
-            font-size: 17px;
-            font-weight: 900;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-        }
-
-        .btn-book-main:hover {
-            background-color: #fbbf24;
-        }
-
-        .btn-book-return-only {
-            width: 100%;
-            min-height: 48px;
-            border-radius: 12px;
-            background-color: #059669;
-            border-bottom: 3px solid #047857;
-            color: #ffffff;
-            font-size: 15px;
-            font-weight: 900;
-        }
-
-        /* --- TAB 2 & TAB 3 --- */
-        .stats-stack {
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-        }
-
-        .stats-bar {
-            background-color: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 15px;
-            padding: 14px 18px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-
-        .stats-title {
-            font-size: 18px;
-            font-weight: 900;
-            color: #0f172a;
-        }
-
-        .stats-sub {
-            font-size: 12.5px;
-            color: #64748b;
-        }
-
-        .btn-print-pdf {
-            min-height: 44px;
-            padding: 10px 16px;
-            border-radius: 12px;
-            background-color: #0f172a;
-            color: #fbbf24;
-            font-size: 13.5px;
-            font-weight: 900;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .kpi-grid {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 12px;
-        }
-
-        @media (max-width: 720px) {
-            .kpi-grid {
-                grid-template-columns: minmax(0, 1fr);
-            }
-        }
-
-        .kpi-card {
-            background-color: #ffffff;
-            border: 1.5px solid #e2e8f0;
-            border-radius: 15px;
-            padding: 15px 18px;
-        }
-
-        .kpi-card.dark {
-            background-color: #0f172a;
-            color: #ffffff;
-            border-color: #0f172a;
-        }
-
-        .kpi-label {
-            font-size: 11px;
-            font-weight: 800;
-            text-transform: uppercase;
-            color: #64748b;
-        }
-
-        .kpi-card.dark .kpi-label {
-            color: #94a3b8;
-        }
-
-        .kpi-val {
-            font-size: 26px;
-            font-weight: 900;
-            margin-top: 4px;
-        }
-
-        .kpi-card.dark .kpi-val {
-            color: #fbbf24;
-        }
-
-        .kpi-sub {
-            font-size: 12px;
-            color: #64748b;
-            margin-top: 2px;
-        }
-
-        .kpi-card.dark .kpi-sub {
-            color: #cbd5e1;
-        }
-
-        .panel-card {
-            background-color: #ffffff;
-            border: 1.5px solid #e2e8f0;
-            border-radius: 16px;
-            overflow: hidden;
-        }
-
-        .panel-head {
-            background-color: #f8fafc;
-            border-bottom: 1px solid #e2e8f0;
-            padding: 12px 16px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
-        .panel-head-title {
-            font-size: 15px;
-            font-weight: 900;
-            color: #0f172a;
-        }
-
-        .panel-body {
-            padding: 16px;
-        }
-
-        .registers-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 12px;
-        }
-
-        @media (max-width: 760px) {
-            .registers-grid {
-                grid-template-columns: minmax(0, 1fr);
-            }
-        }
-
-        .reg-box {
-            border: 1.5px solid #cbd5e1;
-            border-radius: 14px;
-            padding: 13px;
-            background-color: #f8fafc;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .reg-box.is-current {
-            border-color: #0284c7;
-            background-color: #f0f9ff;
-        }
-
-        .reg-box-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .reg-box-name {
-            font-size: 15px;
-            font-weight: 900;
-            color: #0f172a;
-        }
-
-        .reg-box-soll {
-            font-size: 18px;
-            font-weight: 900;
-            color: #0369a1;
-        }
-
-        .reg-inputs-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-        }
-
-        .mini-field-label {
-            display: block;
-            font-size: 11px;
-            font-weight: 800;
-            color: #475569;
-            margin-bottom: 3px;
-        }
-
-        .mini-money-input {
-            width: 100%;
-            height: 38px;
-            border-radius: 9px;
-            border: 1.5px solid #cbd5e1;
-            background-color: #ffffff;
-            padding: 0 8px;
-            font-size: 14px;
-            font-weight: 800;
-            color: #0f172a;
-        }
-
-        .reg-diff-line {
-            font-size: 12.5px;
-            font-weight: 800;
-            padding: 6px 9px;
-            border-radius: 8px;
-            background-color: #ffffff;
-            border: 1px solid #e2e8f0;
-        }
-
-        .reg-diff-line.ok {
-            background-color: #ecfdf5;
-            border-color: #6ee7b7;
-            color: #065f46;
-        }
-
-        .reg-diff-line.over {
-            background-color: #fffbeb;
-            border-color: #fcd34d;
-            color: #92400e;
-        }
-
-        .reg-diff-line.under {
-            background-color: #fff1f2;
-            border-color: #fda4af;
-            color: #9f1239;
-        }
-
-        .stock-table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-
-        .stock-table th {
-            text-align: left;
-            font-size: 11px;
-            font-weight: 800;
-            text-transform: uppercase;
-            color: #64748b;
-            padding: 0 6px 8px 6px;
-            border-bottom: 2px solid #e2e8f0;
-        }
-
-        .stock-table th.num,
-        .stock-table td.num {
-            text-align: right;
-        }
-
-        .stock-table td {
-            padding: 9px 6px;
-            border-bottom: 1px solid #f1f5f9;
-            font-size: 13.5px;
-            font-weight: 700;
-        }
-
-        .crate-stepper {
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-        }
-
-        .btn-c-step {
-            width: 30px;
-            height: 30px;
-            border-radius: 8px;
-            background-color: #e2e8f0;
             font-size: 16px;
             font-weight: 900;
-            color: #0f172a;
-        }
-
-        .crate-num-input {
-            width: 48px;
-            height: 30px;
-            text-align: center;
-            border: 1px solid #cbd5e1;
-            border-radius: 8px;
-            font-size: 14px;
-            font-weight: 900;
-            color: #0f172a;
-            background-color: #ffffff;
-        }
-
-        .reset-box {
-            background-color: #fff1f2;
-            border: 1.5px solid #fda4af;
-            border-radius: 15px;
-            padding: 15px 18px;
             display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-
-        .btn-danger-reset {
-            min-height: 42px;
-            padding: 8px 14px;
-            border-radius: 11px;
-            background-color: #e11d48;
-            color: #ffffff;
-            font-size: 13px;
-            font-weight: 900;
-        }
-
-        /* --- MODALS --- */
-        .modal-bg {
-            display: none;
-            position: fixed;
-            inset: 0;
-            z-index: 100;
-            background-color: rgba(2, 6, 23, 0.78);
             align-items: center;
             justify-content: center;
-            padding: 16px;
-        }
-
-        .modal-bg.open {
-            display: flex;
-        }
-
-        .modal-card {
-            background-color: #ffffff;
-            border-radius: 20px;
-            max-width: 460px;
-            width: 100%;
-            padding: 20px;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            max-height: 90dvh;
-            overflow-y: auto;
-        }
-
-        .modal-h2 {
-            font-size: 19px;
-            font-weight: 900;
-            color: #0f172a;
-        }
-
-        .modal-p {
-            font-size: 13px;
-            color: #475569;
-        }
-
-        .field-input {
-            width: 100%;
-            height: 42px;
-            border-radius: 10px;
-            border: 1.5px solid #cbd5e1;
-            padding: 0 12px;
-            font-size: 14px;
-            font-weight: 700;
-            color: #0f172a;
-        }
-
-        .share-box {
-            background-color: #f8fafc;
-            border: 1px dashed #94a3b8;
-            border-radius: 12px;
-            padding: 10px;
-            font-size: 12px;
-            word-break: break-all;
-            color: #1e293b;
-        }
-
-        .diag-box {
-            background-color: #0f172a;
-            color: #e2e8f0;
-            border-radius: 12px;
-            padding: 10px 12px;
-            font-size: 11.5px;
-            line-height: 1.45;
-            word-break: break-word;
-        }
-
-        .diag-label {
-            color: #94a3b8;
-            font-weight: 800;
-            text-transform: uppercase;
-            font-size: 10px;
-            letter-spacing: 0.04em;
-            margin-bottom: 2px;
-        }
-
-        .diag-err {
-            color: #fda4af;
-            font-weight: 800;
-            margin-top: 4px;
-        }
-
-        .diag-ok {
-            color: #6ee7b7;
-            font-weight: 800;
-            margin-top: 4px;
-        }
-
-        .reason-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
             gap: 8px;
         }
 
-        .btn-reason {
-            min-height: 44px;
-            border-radius: 11px;
-            border: 2px solid #e2e8f0;
-            background-color: #f8fafc;
-            font-size: 13.5px;
-            font-weight: 800;
-            color: #0f172a;
-        }
-
-        .btn-reason.active {
-            background-color: #7e22ce;
-            border-color: #581c87;
-            color: #ffffff;
-        }
-
-        .btn-primary-modal {
-            min-height: 46px;
-            border-radius: 12px;
-            background-color: #0f172a;
-            color: #ffffff;
-            font-size: 14px;
-            font-weight: 900;
-            padding: 0 14px;
-        }
-
-        .btn-purple-modal {
-            min-height: 46px;
-            border-radius: 12px;
-            background-color: #7e22ce;
-            color: #ffffff;
-            font-size: 14px;
-            font-weight: 900;
-            padding: 0 14px;
-        }
-
-        .btn-secondary-modal {
-            min-height: 42px;
-            border-radius: 12px;
-            background-color: #f1f5f9;
-            color: #334155;
-            font-size: 13.5px;
-            font-weight: 800;
-            padding: 0 14px;
-        }
-
-        .toast {
-            position: fixed;
-            bottom: max(18px, env(safe-area-inset-bottom));
-            left: 50%;
-            transform: translateX(-50%);
-            background-color: #0f172a;
-            color: #ffffff;
-            padding: 10px 18px;
-            border-radius: 999px;
-            font-size: 13px;
-            font-weight: 800;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.2s ease;
-            z-index: 200;
-            white-space: nowrap;
-            max-width: 92vw;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .toast.show {
-            opacity: 1;
-        }
-
-        @media print {
-            @page { size: A4 portrait; margin: 10mm; }
-            body { background-color: #ffffff !important; }
-            .app-header, .btn-print-pdf, .reset-box, .toast, .modal-bg { display: none !important; }
-            #view-pos, #view-base { display: none !important; }
-            #view-stats { display: block !important; padding: 0 !important; }
-            .btn-c-step { display: none !important; }
-            .crate-num-input, .mini-money-input { border: none !important; background: transparent !important; padding: 0 !important; }
+        .btn-reset-main:hover {
+            background-color: #fbbf24;
         }
     </style>
 </head>
@@ -1274,40 +593,19 @@
                 <div class="brand-icon" aria-hidden="true">&#127866;</div>
                 <div>
                     <div class="brand-title">Getr&auml;nkekasse</div>
-                    <div class="brand-subtitle">2,00 &euro; Pfand / Flasche &bull; Zentrallager &amp; Kassen 1–4</div>
-                </div>
-            </div>
-
-            <div class="header-controls">
-                <div class="register-selector" role="group" aria-label="Kasse w&auml;hlen">
-                    <button type="button" id="reg-pill-1" onclick="selectRegister(1)" class="reg-pill active">Kasse 1</button>
-                    <button type="button" id="reg-pill-2" onclick="selectRegister(2)" class="reg-pill">Kasse 2</button>
-                    <button type="button" id="reg-pill-3" onclick="selectRegister(3)" class="reg-pill">Kasse 3</button>
-                    <button type="button" id="reg-pill-4" onclick="selectRegister(4)" class="reg-pill">Kasse 4</button>
-                </div>
-
-                <button type="button" id="sync-status-btn" onclick="openSyncModal()" class="sync-status-btn">
-                    <span class="sync-dot"></span>
-                    <span id="sync-status-text">Lokal (Sync einrichten)</span>
-                </button>
-
-                <div class="nav-tabs">
-                    <button type="button" id="tab-pos" onclick="switchTab('pos')" class="nav-tab active">Kasse</button>
-                    <button type="button" id="tab-stats" onclick="switchTab('stats')" class="nav-tab">Bericht &amp; Kassensturz</button>
-                    <button type="button" id="tab-base" onclick="switchTab('base')" class="nav-tab">Grundbest&auml;nde</button>
+                    <div class="brand-subtitle">Reiner Preis- &amp; Pfandrechner (2,00 &euro; Pfand / Flasche)</div>
                 </div>
             </div>
         </div>
     </header>
 
-    <!-- TAB 1: KASSE -->
-    <main id="view-pos" class="main-wrapper">
+    <main class="main-wrapper">
         <div class="pos-layout">
             <div class="pos-left">
                 <section>
                     <div class="section-top">
                         <span class="section-heading">Getr&auml;nke antippen (+1)</span>
-                        <button type="button" onclick="clearCart()" class="btn-clear-cart">Bon leeren</button>
+                        <button type="button" onclick="clearCart()" class="btn-clear-cart">Alles auf 0</button>
                     </div>
                     <div id="drinks-grid" class="drinks-grid"></div>
                 </section>
@@ -1338,8 +636,8 @@
             <aside class="pos-right">
                 <section class="checkout-card">
                     <div class="checkout-head">
-                        <span class="checkout-title">Aktueller Bon</span>
-                        <span id="checkout-reg-badge" class="checkout-reg-tag">Kasse 1</span>
+                        <span class="checkout-title">Aktuelle Berechnung</span>
+                        <span class="checkout-mode-tag">Ohne Speicherung</span>
                     </div>
 
                     <div id="cart-list" class="cart-list">
@@ -1370,7 +668,7 @@
 
                     <div class="change-box">
                         <div class="change-top">
-                            <span>Wechselgeld</span>
+                            <span>Wechselgeld-Rechner</span>
                             <button type="button" onclick="clearGiven()" style="text-decoration:underline;color:#64748b;">L&ouml;schen</button>
                         </div>
                         <div class="bills-row">
@@ -1386,462 +684,42 @@
                         </div>
                     </div>
 
-                    <button type="button" id="btn-book-sale" onclick="bookTransaction()" class="btn-book-main">
-                        <span>Kassieren &amp; Verbuchen</span>
-                    </button>
-
-                    <button type="button" id="btn-book-return" onclick="bookReturnOnly()" class="btn-book-return-only hidden">
-                        Pfandr&uuml;ckgabe verbuchen
+                    <button type="button" onclick="clearCart()" class="btn-reset-main">
+                        <span>Bon leeren / N&auml;chster Kunde</span>
                     </button>
                 </section>
             </aside>
         </div>
     </main>
 
-    <!-- TAB 2: BERICHT & KASSENSTURZ -->
-    <section id="view-stats" class="main-wrapper hidden">
-        <div class="stats-stack">
-            <div class="stats-bar">
-                <div>
-                    <h1 class="stats-title">Bericht &amp; Kassensturz (Kassen 1–4)</h1>
-                    <p class="stats-sub">&Uuml;bersicht &uuml;ber Umsatz, Restbest&auml;nde und Kassensturz – Grundbest&auml;nde im Tab „Grundbest&auml;nde“</p>
-                </div>
-                <button type="button" onclick="window.print()" class="btn-print-pdf">
-                    <span>Abschluss drucken / als PDF speichern</span>
-                </button>
-            </div>
-
-            <div class="kpi-grid">
-                <div class="kpi-card dark">
-                    <div class="kpi-label">Gesamt-Umsatz (alle 4 Kassen)</div>
-                    <div id="kpi-total-revenue" class="kpi-val">0,00 &euro;</div>
-                    <div id="kpi-revenue-split" class="kpi-sub">0,00 &euro; Getr&auml;nke &bull; 0,00 &euro; Pfand-Saldo</div>
-                </div>
-                <div class="kpi-card">
-                    <div class="kpi-label">Ausgegebene Flaschen</div>
-                    <div id="kpi-bottles-out" class="kpi-val">0 Fl.</div>
-                    <div id="kpi-free-out" class="kpi-sub">davon 0 Fl. kostenlos</div>
-                </div>
-                <div class="kpi-card">
-                    <div class="kpi-label">Offenes Pfand (Umlauf)</div>
-                    <div id="kpi-open-pfand" class="kpi-val">0 Fl. (0,00 &euro;)</div>
-                    <div id="kpi-pfand-detail" class="kpi-sub">0 raus &bull; 0 zur&uuml;ck</div>
-                </div>
-            </div>
-
-            <section class="panel-card">
-                <div class="panel-head">
-                    <span class="panel-head-title">Kassensturz pro Kasse (Soll &amp; gez&auml;hltes Ist-Bargeld)</span>
-                </div>
-                <div class="panel-body">
-                    <div id="registers-report-grid" class="registers-grid"></div>
-                </div>
-            </section>
-
-            <section class="panel-card">
-                <div class="panel-head">
-                    <span class="panel-head-title">Getr&auml;nke-Bericht (Start, Verkauf, Gratis &amp; Rest)</span>
-                </div>
-                <div class="panel-body" style="overflow-x:auto;">
-                    <table class="stock-table">
-                        <thead>
-                            <tr>
-                                <th>Getr&auml;nk</th>
-                                <th class="num">Start</th>
-                                <th class="num">Verkauft</th>
-                                <th class="num">Gratis</th>
-                                <th class="num">Restbestand</th>
-                            </tr>
-                        </thead>
-                        <tbody id="report-stock-tbody"></tbody>
-                    </table>
-                </div>
-            </section>
-
-            <section class="reset-box">
-                <div>
-                    <div style="font-size:14px;font-weight:900;color:#881337;">Party / Schicht zur&uuml;cksetzen</div>
-                    <div style="font-size:12px;color:#9f1239;">Setzt Grundbest&auml;nde, Verk&auml;ufe, Gratis-Z&auml;hler und Kassensturz der Kassen 1–4 zur&uuml;ck.</div>
-                </div>
-                <button type="button" onclick="resetPartyData()" class="btn-danger-reset">Alle Party-Daten auf 0 setzen</button>
-            </section>
-        </div>
-    </section>
-
-    <!-- TAB 3: GRUNDBESTÄNDE (KASSEN & GETRÄNKE) -->
-    <section id="view-base" class="main-wrapper hidden">
-        <div class="stats-stack">
-            <div class="stats-bar">
-                <div>
-                    <h1 class="stats-title">Grundbest&auml;nde eintragen</h1>
-                    <p class="stats-sub">Start-Wechselgeld je Kasse (1–4) und Start-K&auml;sten je Getr&auml;nk zentral festlegen</p>
-                </div>
-                <button type="button" onclick="switchTab('pos')" class="btn-print-pdf">
-                    <span>Zur&uuml;ck zur Kasse</span>
-                </button>
-            </div>
-
-            <section class="panel-card">
-                <div class="panel-head">
-                    <span class="panel-head-title">Grundbestand Kassen: Start-Wechselgeld (Kassen 1–4)</span>
-                </div>
-                <div class="panel-body">
-                    <div id="base-cash-grid" class="registers-grid"></div>
-                </div>
-            </section>
-
-            <section class="panel-card">
-                <div class="panel-head">
-                    <span class="panel-head-title">Grundbestand Getr&auml;nke: Start-K&auml;sten</span>
-                </div>
-                <div class="panel-body" style="overflow-x:auto;">
-                    <table class="stock-table">
-                        <thead>
-                            <tr>
-                                <th>Getr&auml;nk</th>
-                                <th>Kastengr&ouml;&szlig;e</th>
-                                <th class="num">Start-K&auml;sten</th>
-                                <th class="num">Start-Flaschen</th>
-                            </tr>
-                        </thead>
-                        <tbody id="base-drinks-tbody"></tbody>
-                    </table>
-                </div>
-            </section>
-        </div>
-    </section>
-
-    <!-- MODAL 1: GRATIS AUSGEBEN -->
-    <div id="gratis-modal" class="modal-bg" role="dialog" aria-modal="true">
-        <div class="modal-card">
-            <h2 id="gratis-modal-title" class="modal-h2">Getr&auml;nk kostenlos</h2>
-            <p class="modal-p">Wird vom Lagerbestand abgezogen (0,00 &euro; Umsatz, kein Pfand).</p>
-            <div id="gratis-reasons" class="reason-grid">
-                <button type="button" data-reason="Security" class="btn-reason" onclick="pickGratisReason('Security')">Security</button>
-                <button type="button" data-reason="Sanitäter" class="btn-reason" onclick="pickGratisReason('Sanitäter')">Sanit&auml;ter</button>
-                <button type="button" data-reason="Helfer-Gutschein" class="btn-reason" onclick="pickGratisReason('Helfer-Gutschein')">Helfer-Gutschein</button>
-                <button type="button" data-reason="Org/Edelhelfer" class="btn-reason" onclick="pickGratisReason('Org/Edelhelfer')">Org/Edelhelfer</button>
-                <button type="button" data-reason="Sonstiges" class="btn-reason" onclick="pickGratisReason('Sonstiges')">Sonstiges</button>
-                <button type="button" id="btn-gratis-undo" class="btn-reason" onclick="applyGratis(-1)">&minus;1 korrigieren</button>
-            </div>
-            <div id="gratis-custom-wrap" class="hidden" style="display:flex;flex-direction:column;gap:4px;">
-                <label class="mini-field-label" for="gratis-custom-input">Freitext zu „Sonstiges“ (optional)</label>
-                <input type="text" id="gratis-custom-input" placeholder="z. B. DJ, Aufbau, Gast..." class="field-input">
-            </div>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px;">
-                <button type="button" onclick="applyGratis(1)" class="btn-purple-modal">+1 Flasche gratis</button>
-                <button type="button" id="btn-gratis-crate" onclick="applyGratisCrate()" class="btn-primary-modal">+1 Kasten gratis</button>
-            </div>
-            <button type="button" onclick="closeGratisModal()" class="btn-secondary-modal">Schlie&szlig;en</button>
-        </div>
-    </div>
-
-    <!-- MODAL 2: LIVE-SYNC EINRICHTEN & DIAGNOSE -->
-    <div id="sync-modal" class="modal-bg" role="dialog" aria-modal="true">
-        <div class="modal-card">
-            <h2 class="modal-h2">Zentraler Live-Sync (Firebase)</h2>
-            <p class="modal-p">
-                Basis-URL ohne Schrägstrich am Ende eingeben (z. B. <code>https://bierbar-2026-default-rtdb.europe-west1.firebasedatabase.app</code>).
-            </p>
-            <div>
-                <label class="mini-field-label" for="sync-url-input">Firebase Realtime Database URL</label>
-                <input type="url" id="sync-url-input" placeholder="https://bierbar-2026-default-rtdb.europe-west1.firebasedatabase.app" class="field-input">
-            </div>
-            <div>
-                <label class="mini-field-label" for="sync-room-input">Party-Raumname</label>
-                <input type="text" id="sync-room-input" placeholder="uniparty" class="field-input">
-            </div>
-
-            <div class="diag-box">
-                <div class="diag-label">Verbindungs-Diagnose</div>
-                <div id="diag-endpoint">Pfad: nicht verbunden</div>
-                <div id="diag-status">Status: Lokal</div>
-                <div id="diag-error"></div>
-            </div>
-
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <button type="button" onclick="saveSyncConfig()" class="btn-primary-modal" style="flex:1;">Verbinden &amp; Sync starten</button>
-                <button type="button" onclick="testSyncWriteNow()" class="btn-secondary-modal">Schreibtest</button>
-                <button type="button" onclick="disconnectSync()" class="btn-secondary-modal">Trennen</button>
-            </div>
-            <div id="share-link-area" class="hidden" style="display:flex;flex-direction:column;gap:6px;">
-                <span class="mini-field-label">Helfer-Link (nur nutzbar, wenn die HTML-Datei unter einer https://-Adresse gehostet ist)</span>
-                <div id="share-link-text" class="share-box"></div>
-                <button type="button" onclick="copyShareLink()" class="btn-secondary-modal">Helfer-Link kopieren</button>
-            </div>
-            <button type="button" onclick="closeSyncModal()" class="btn-secondary-modal">Schlie&szlig;en</button>
-        </div>
-    </div>
-
-    <div id="toast" class="toast"></div>
-
     <script>
         const PFAND_EUR = 2.00;
-        const STORAGE_KEY = 'uniparty_kasse_sync_v3';
 
         const PRODUCTS = [
-            { id: 'bier', name: 'Bier', price: 3.50, crateSize: 20, unitLabel: '0,5 l', color: 'bg-amber', icon: '&#127866;' },
-            { id: 'wasser', name: 'Wasser', price: 1.50, crateSize: 20, unitLabel: '0,5 l', color: 'bg-sky', icon: '&#128167;' },
-            { id: 'despo', name: 'Despo', price: 4.00, crateSize: 24, unitLabel: '0,33 l', color: 'bg-lime', icon: '&#127819;' },
-            { id: 'afri_cola', name: 'Afri Cola', price: 3.00, crateSize: 20, unitLabel: '0,5 l', color: 'bg-red', icon: '&#129380;' },
-            { id: 'bluna_orange', name: 'Bluna Orange', price: 3.00, crateSize: 20, unitLabel: '0,5 l', color: 'bg-orange', icon: '&#127818;' },
-            { id: 'afri_cola_mix', name: 'Afri Cola Mix', price: 3.00, crateSize: 20, unitLabel: '0,5 l', color: 'bg-purple', icon: '&#127865;' },
-            { id: 'apfelschorle', name: 'Apfelschorle', price: 3.00, crateSize: 20, unitLabel: '0,5 l', color: 'bg-yellow', icon: '&#127822;' }
+            { id: 'bier', name: 'Bier', price: 3.50, color: 'bg-amber', icon: '&#127866;' },
+            { id: 'wasser', name: 'Wasser', price: 1.50, color: 'bg-sky', icon: '&#128167;' },
+            { id: 'despo', name: 'Despo', price: 4.00, color: 'bg-lime', icon: '&#127819;' },
+            { id: 'afri_cola', name: 'Afri Cola', price: 3.00, color: 'bg-red', icon: '&#129380;' },
+            { id: 'bluna_orange', name: 'Bluna Orange', price: 3.00, color: 'bg-orange', icon: '&#127818;' },
+            { id: 'afri_cola_mix', name: 'Afri Cola Mix', price: 3.00, color: 'bg-purple', icon: '&#127865;' },
+            { id: 'apfelschorle', name: 'Apfelschorle', price: 3.00, color: 'bg-yellow', icon: '&#127822;' }
         ];
 
-        function createDefaultSharedState() {
-            const startCrates = {};
-            const sold = {};
-            const free = {};
-            const freeByReason = {
-                'Security': 0,
-                'Sanitäter': 0,
-                'Helfer-Gutschein': 0,
-                'Org/Edelhelfer': 0,
-                'Sonstiges': 0
-            };
-            const freeOtherNotes = [];
-            PRODUCTS.forEach(p => {
-                startCrates[p.id] = 0;
-                sold[p.id] = 0;
-                free[p.id] = 0;
-            });
-
-            const registers = {};
-            [1, 2, 3, 4].forEach(id => {
-                registers[id] = {
-                    startCash: 0,
-                    countedCash: null,
-                    drinksRevenue: 0,
-                    pfandNew: 0,
-                    pfandReturned: 0,
-                    bottlesSold: 0,
-                    bottlesReturned: 0
-                };
-            });
-
-            return {
-                startCrates,
-                sold,
-                free,
-                freeByReason,
-                freeOtherNotes,
-                registers,
-                updatedAt: Date.now()
-            };
-        }
-
-        function createDefaultCart() {
-            const quantities = {};
-            PRODUCTS.forEach(p => { quantities[p.id] = 0; });
-            return {
-                quantities,
-                returnedBottles: 0
-            };
-        }
-
-        let appData = {
-            activeRegister: 1,
-            cart: createDefaultCart(),
-            shared: createDefaultSharedState(),
-            sync: {
-                dbUrl: '',
-                room: 'uniparty',
-                pendingQueue: [],
-                lastError: '',
-                lastOkAt: null
-            }
+        const cart = {
+            quantities: {},
+            returnedBottles: 0
         };
 
-        let activeTab = 'pos';
-        let gratisProductId = null;
-        let selectedGratisReason = 'Security';
+        PRODUCTS.forEach(p => {
+            cart.quantities[p.id] = 0;
+        });
+
         let currentGrandTotal = 0;
-        let pollTimer = null;
-        let isFlushingQueue = false;
-
-        function normalizeDbUrl(raw) {
-            let url = String(raw || '').trim();
-            if (!url) return '';
-            if (url.includes('console.firebase.google.com')) {
-                return url.replace(/\/+$/, '');
-            }
-            url = url.replace(/\/+$/, '');
-            url = url.replace(/\.json$/i, '');
-            url = url.replace(/\/data$/i, '');
-            url = url.replace(/\/+$/, '');
-            return url;
-        }
-
-        function loadState() {
-            try {
-                const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('uniparty_kasse_sync_v2');
-                if (raw) {
-                    const parsed = JSON.parse(raw);
-                    if (parsed && typeof parsed === 'object') {
-                        const defShared = createDefaultSharedState();
-                        const defCart = createDefaultCart();
-
-                        appData.activeRegister = [1, 2, 3, 4].includes(Number(parsed.activeRegister)) ? Number(parsed.activeRegister) : 1;
-
-                        if (parsed.cart && typeof parsed.cart === 'object') {
-                            PRODUCTS.forEach(p => {
-                                defCart.quantities[p.id] = Math.max(0, parseInt(parsed.cart.quantities && parsed.cart.quantities[p.id], 10) || 0);
-                            });
-                            defCart.returnedBottles = Math.max(0, parseInt(parsed.cart.returnedBottles, 10) || 0);
-                        }
-                        appData.cart = defCart;
-
-                        if (parsed.shared && typeof parsed.shared === 'object') {
-                            PRODUCTS.forEach(p => {
-                                defShared.startCrates[p.id] = Math.max(0, parseInt(parsed.shared.startCrates && parsed.shared.startCrates[p.id], 10) || 0);
-                                defShared.sold[p.id] = Math.max(0, parseInt(parsed.shared.sold && parsed.shared.sold[p.id], 10) || 0);
-                                defShared.free[p.id] = Math.max(0, parseInt(parsed.shared.free && parsed.shared.free[p.id], 10) || 0);
-                            });
-                            if (parsed.shared.freeByReason && typeof parsed.shared.freeByReason === 'object') {
-                                Object.keys(defShared.freeByReason).forEach(k => {
-                                    defShared.freeByReason[k] = Math.max(0, parseInt(parsed.shared.freeByReason[k], 10) || 0);
-                                });
-                                if (parsed.shared.freeByReason['Helfer / Orga']) {
-                                    defShared.freeByReason['Org/Edelhelfer'] += Math.max(0, parseInt(parsed.shared.freeByReason['Helfer / Orga'], 10) || 0);
-                                }
-                                if (parsed.shared.freeByReason['Security / Sanis']) {
-                                    defShared.freeByReason['Security'] += Math.max(0, parseInt(parsed.shared.freeByReason['Security / Sanis'], 10) || 0);
-                                }
-                            }
-                            if (Array.isArray(parsed.shared.freeOtherNotes)) {
-                                defShared.freeOtherNotes = parsed.shared.freeOtherNotes.slice(-100).map(item => ({
-                                    note: String((item && item.note) || '').trim(),
-                                    productId: String((item && item.productId) || ''),
-                                    qty: Number((item && item.qty) || 0),
-                                    ts: Number((item && item.ts) || Date.now())
-                                })).filter(x => x.note);
-                            }
-                            [1, 2, 3, 4].forEach(id => {
-                                const srcReg = (parsed.shared.registers && (parsed.shared.registers[id] || parsed.shared.registers[String(id)])) || {};
-                                defShared.registers[id] = {
-                                    startCash: Math.max(0, Number(srcReg.startCash) || 0),
-                                    countedCash: (srcReg.countedCash === null || srcReg.countedCash === undefined || srcReg.countedCash === '')
-                                        ? null
-                                        : Math.max(0, Number(srcReg.countedCash) || 0),
-                                    drinksRevenue: Number(srcReg.drinksRevenue) || 0,
-                                    pfandNew: Number(srcReg.pfandNew) || 0,
-                                    pfandReturned: Number(srcReg.pfandReturned) || 0,
-                                    bottlesSold: Number(srcReg.bottlesSold) || 0,
-                                    bottlesReturned: Number(srcReg.bottlesReturned) || 0
-                                };
-                            });
-                            defShared.updatedAt = Number(parsed.shared.updatedAt) || Date.now();
-                        }
-                        appData.shared = defShared;
-
-                        if (parsed.sync && typeof parsed.sync === 'object') {
-                            appData.sync.dbUrl = normalizeDbUrl(parsed.sync.dbUrl || '');
-                            appData.sync.room = String(parsed.sync.room || 'uniparty').trim() || 'uniparty';
-                            appData.sync.pendingQueue = Array.isArray(parsed.sync.pendingQueue) ? parsed.sync.pendingQueue : [];
-                            appData.sync.lastError = String(parsed.sync.lastError || '');
-                            appData.sync.lastOkAt = parsed.sync.lastOkAt || null;
-                        }
-                    }
-                }
-            } catch (e) {}
-
-            try {
-                const params = new URLSearchParams(window.location.search);
-                const qDb = params.get('db');
-                const qRoom = params.get('room');
-                if (qDb) {
-                    appData.sync.dbUrl = normalizeDbUrl(qDb);
-                    appData.sync.lastError = '';
-                }
-                if (qRoom && qRoom.trim()) {
-                    appData.sync.room = qRoom.trim();
-                }
-            } catch (e) {}
-        }
-
-        function saveState() {
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
-            } catch (e) {}
-        }
 
         function fmtEur(val) {
             const num = Number(val) || 0;
             const sign = num < 0 ? '−' : '';
             return sign + Math.abs(num).toFixed(2).replace('.', ',') + ' €';
-        }
-
-        function showToast(msg) {
-            const el = document.getElementById('toast');
-            if (!el) return;
-            el.textContent = msg;
-            el.classList.add('show');
-            clearTimeout(window.__toastTimer);
-            window.__toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
-        }
-
-        function selectRegister(regId) {
-            appData.activeRegister = regId;
-            [1, 2, 3, 4].forEach(id => {
-                const pill = document.getElementById('reg-pill-' + id);
-                if (pill) pill.classList.toggle('active', id === regId);
-            });
-            const badge = document.getElementById('checkout-reg-badge');
-            if (badge) badge.textContent = 'Kasse ' + regId;
-            saveState();
-            if (activeTab === 'stats') renderStats();
-            if (activeTab === 'base') renderBase();
-        }
-
-        function switchTab(tab) {
-            activeTab = tab;
-            document.getElementById('view-pos').classList.toggle('hidden', tab !== 'pos');
-            document.getElementById('view-stats').classList.toggle('hidden', tab !== 'stats');
-            document.getElementById('view-base').classList.toggle('hidden', tab !== 'base');
-
-            document.getElementById('tab-pos').classList.toggle('active', tab === 'pos');
-            document.getElementById('tab-stats').classList.toggle('active', tab === 'stats');
-            document.getElementById('tab-base').classList.toggle('active', tab === 'base');
-
-            if (tab === 'stats') {
-                renderStats();
-            } else if (tab === 'base') {
-                renderBase();
-            } else {
-                renderDrinks();
-                updateCheckout();
-            }
-        }
-
-        function getStockInfo(product) {
-            const startBottles = (appData.shared.startCrates[product.id] || 0) * product.crateSize;
-            const outBottles = (appData.shared.sold[product.id] || 0) + (appData.shared.free[product.id] || 0);
-            const remaining = startBottles - outBottles;
-            let level = 'normal';
-            let text = '';
-
-            if (startBottles > 0) {
-                if (remaining <= product.crateSize) {
-                    level = 'critical';
-                    text = remaining <= 0 ? 'Leer (0 Fl.)' : (remaining === product.crateSize ? 'Nur 1 Kasten' : `Nur ${remaining} Fl.`);
-                } else if (remaining <= startBottles / 2) {
-                    level = 'half';
-                    const crates = Math.floor(remaining / product.crateSize);
-                    const loose = remaining % product.crateSize;
-                    text = `Rest: ${crates} K.` + (loose > 0 ? ` + ${loose} Fl.` : '');
-                } else {
-                    const crates = Math.floor(remaining / product.crateSize);
-                    const loose = remaining % product.crateSize;
-                    text = `Rest: ${crates} K.` + (loose > 0 ? ` + ${loose} Fl.` : ` (${remaining} Fl.)`);
-                }
-            } else if (outBottles > 0) {
-                text = `Raus: ${outBottles} Fl.`;
-            } else {
-                text = `1 K. = ${product.crateSize} Fl.`;
-            }
-
-            return { startBottles, outBottles, remaining, level, text };
         }
 
         function renderDrinks() {
@@ -1850,16 +728,10 @@
             grid.innerHTML = '';
 
             PRODUCTS.forEach(p => {
-                const qty = appData.cart.quantities[p.id] || 0;
-                const freeQty = appData.shared.free[p.id] || 0;
-                const stock = getStockInfo(p);
+                const qty = cart.quantities[p.id] || 0;
 
                 const card = document.createElement('div');
-                let cls = 'drink-card no-select';
-                if (qty > 0) cls += ' has-qty';
-                else if (stock.level === 'critical') cls += ' stock-critical';
-                else if (stock.level === 'half') cls += ' stock-half';
-                card.className = cls;
+                card.className = 'drink-card no-select' + (qty > 0 ? ' has-qty' : '');
 
                 card.addEventListener('click', (e) => {
                     if (!e.target.closest('button')) {
@@ -1868,25 +740,17 @@
                 });
 
                 card.innerHTML = `
-                    <div class="drink-row-main">
-                        <div class="drink-left">
-                            <div class="drink-emoji-box ${p.color}">${p.icon}</div>
-                            <div>
-                                <div class="drink-name">${p.name}</div>
-                                <div class="drink-meta">${fmtEur(p.price)} + 2,00 &euro; Pfand</div>
-                            </div>
-                        </div>
-                        <div class="stepper">
-                            <button type="button" onclick="changeQty('${p.id}', -1)" class="btn-step minus ${qty === 0 ? 'disabled' : ''}">&minus;</button>
-                            <span class="step-val ${qty > 0 ? 'active' : ''}">${qty}</span>
-                            <button type="button" onclick="changeQty('${p.id}', 1)" class="btn-step plus">+</button>
+                    <div class="drink-left">
+                        <div class="drink-emoji-box ${p.color}">${p.icon}</div>
+                        <div>
+                            <div class="drink-name">${p.name}</div>
+                            <div class="drink-meta">${fmtEur(p.price)} + 2,00 &euro; Pfand</div>
                         </div>
                     </div>
-                    <div class="drink-footer">
-                        <span class="stock-tag ${stock.level}">${stock.text}</span>
-                        <button type="button" onclick="openGratisModal('${p.id}')" class="btn-gratis-quick ${freeQty > 0 ? 'has-items' : ''}">
-                            &#127873; Gratis${freeQty > 0 ? ` (${freeQty})` : ''}
-                        </button>
+                    <div class="stepper">
+                        <button type="button" onclick="changeQty('${p.id}', -1)" class="btn-step minus ${qty === 0 ? 'disabled' : ''}">&minus;</button>
+                        <span class="step-val ${qty > 0 ? 'active' : ''}">${qty}</span>
+                        <button type="button" onclick="changeQty('${p.id}', 1)" class="btn-step plus">+</button>
                     </div>
                 `;
                 grid.appendChild(card);
@@ -1894,37 +758,33 @@
         }
 
         function changeQty(productId, delta) {
-            const cur = appData.cart.quantities[productId] || 0;
+            const cur = cart.quantities[productId] || 0;
             const next = Math.max(0, cur + delta);
             if (next !== cur) {
-                appData.cart.quantities[productId] = next;
-                saveState();
+                cart.quantities[productId] = next;
                 renderDrinks();
                 updateCheckout();
             }
         }
 
         function changeReturn(delta) {
-            const next = Math.max(0, (appData.cart.returnedBottles || 0) + delta);
-            appData.cart.returnedBottles = next;
+            const next = Math.max(0, (cart.returnedBottles || 0) + delta);
+            cart.returnedBottles = next;
             document.getElementById('return-count').textContent = String(next);
-            saveState();
             updateCheckout();
         }
 
         function setReturnZero() {
-            appData.cart.returnedBottles = 0;
+            cart.returnedBottles = 0;
             document.getElementById('return-count').textContent = '0';
-            saveState();
             updateCheckout();
         }
 
         function clearCart() {
-            PRODUCTS.forEach(p => { appData.cart.quantities[p.id] = 0; });
-            appData.cart.returnedBottles = 0;
+            PRODUCTS.forEach(p => { cart.quantities[p.id] = 0; });
+            cart.returnedBottles = 0;
             document.getElementById('return-count').textContent = '0';
             document.getElementById('given-input').value = '';
-            saveState();
             renderDrinks();
             updateCheckout();
         }
@@ -1936,7 +796,7 @@
             let html = '';
 
             PRODUCTS.forEach(p => {
-                const q = appData.cart.quantities[p.id] || 0;
+                const q = cart.quantities[p.id] || 0;
                 if (q > 0) {
                     bottles += q;
                     drinksSum += q * p.price;
@@ -1944,25 +804,20 @@
                 }
             });
 
-            const ret = appData.cart.returnedBottles || 0;
+            const ret = cart.returnedBottles || 0;
             const depNew = bottles * PFAND_EUR;
             const depRet = ret * PFAND_EUR;
             const total = drinksSum + depNew - depRet;
             currentGrandTotal = total;
 
-            const btnSale = document.getElementById('btn-book-sale');
-            const btnRet = document.getElementById('btn-book-return');
+            if (ret > 0) {
+                html += `<div class="cart-item" style="color:#047857;"><span>Pfandr&uuml;ckgabe (${ret} Fl.)</span><span>&minus;${fmtEur(depRet)}</span></div>`;
+            }
 
             if (bottles === 0 && ret === 0) {
                 list.innerHTML = '<div class="cart-empty">Noch keine Getr&auml;nke oder Pfand ausgew&auml;hlt.</div>';
-                btnRet.classList.add('hidden');
-            } else if (bottles === 0 && ret > 0) {
-                list.innerHTML = `<div class="cart-item" style="color:#047857;"><span>Pfandr&uuml;ckgabe (${ret} Fl.)</span><span>&minus;${fmtEur(depRet)}</span></div>`;
-                btnRet.classList.remove('hidden');
-                btnRet.textContent = `Pfandrückgabe verbuchen (${ret} Fl. / −${fmtEur(depRet)})`;
             } else {
                 list.innerHTML = html;
-                btnRet.classList.add('hidden');
             }
 
             document.getElementById('calc-bottles').textContent = String(bottles);
@@ -1984,11 +839,6 @@
                 amount.textContent = fmtEur(total);
             }
 
-            if (btnSale) {
-                btnSale.disabled = (bottles === 0 && ret === 0);
-                btnSale.style.opacity = (bottles === 0 && ret === 0) ? '0.55' : '1';
-            }
-
             updateChange();
         }
 
@@ -2000,865 +850,4 @@
 
         function addGiven(eur) {
             const inp = document.getElementById('given-input');
-            const cur = parseFloat(String(inp.value).replace(',', '.')) || 0;
-            inp.value = (cur + eur).toFixed(2);
-            updateChange();
-        }
-
-        function clearGiven() {
-            document.getElementById('given-input').value = '';
-            updateChange();
-        }
-
-        function updateChange() {
-            const raw = document.getElementById('given-input').value.trim();
-            const out = document.getElementById('change-output');
-            const given = parseFloat(raw.replace(',', '.'));
-            if (!raw || isNaN(given)) {
-                out.textContent = '0,00 €';
-                out.className = 'change-result';
-                return;
-            }
-            const diff = Math.round((given - currentGrandTotal) * 100) / 100;
-            if (diff >= 0) {
-                out.textContent = fmtEur(diff);
-                out.className = 'change-result ok';
-            } else {
-                out.textContent = 'Fehlt ' + fmtEur(Math.abs(diff));
-                out.className = 'change-result warn';
-            }
-        }
-
-        function bookTransaction() {
-            const regId = appData.activeRegister;
-            const reg = appData.shared.registers[regId];
-            let bottles = 0;
-            let drinksRev = 0;
-
-            PRODUCTS.forEach(p => {
-                const q = appData.cart.quantities[p.id] || 0;
-                if (q > 0) {
-                    appData.shared.sold[p.id] = (appData.shared.sold[p.id] || 0) + q;
-                    bottles += q;
-                    drinksRev += q * p.price;
-                }
-            });
-
-            const ret = appData.cart.returnedBottles || 0;
-            if (bottles === 0 && ret === 0) return;
-
-            const pfandNew = bottles * PFAND_EUR;
-            const pfandRet = ret * PFAND_EUR;
-
-            reg.drinksRevenue = Math.round(((reg.drinksRevenue || 0) + drinksRev) * 100) / 100;
-            reg.pfandNew = Math.round(((reg.pfandNew || 0) + pfandNew) * 100) / 100;
-            reg.pfandReturned = Math.round(((reg.pfandReturned || 0) + pfandRet) * 100) / 100;
-            reg.bottlesSold = (reg.bottlesSold || 0) + bottles;
-            reg.bottlesReturned = (reg.bottlesReturned || 0) + ret;
-
-            const delta = {
-                type: 'sale',
-                regId,
-                quantities: { ...appData.cart.quantities },
-                returnedBottles: ret,
-                drinksRev,
-                pfandNew,
-                pfandRet,
-                bottles,
-                ts: Date.now()
-            };
-
-            clearCart();
-            recordAndSyncDelta(delta, `Kasse ${regId}: Verbucht (${fmtEur(drinksRev + pfandNew - pfandRet)})`);
-        }
-
-        function bookReturnOnly() {
-            const ret = appData.cart.returnedBottles || 0;
-            if (ret <= 0) return;
-            const regId = appData.activeRegister;
-            const reg = appData.shared.registers[regId];
-            const pfandRet = ret * PFAND_EUR;
-
-            reg.pfandReturned = Math.round(((reg.pfandReturned || 0) + pfandRet) * 100) / 100;
-            reg.bottlesReturned = (reg.bottlesReturned || 0) + ret;
-
-            const delta = {
-                type: 'return',
-                regId,
-                returnedBottles: ret,
-                pfandRet,
-                ts: Date.now()
-            };
-
-            clearCart();
-            recordAndSyncDelta(delta, `Kasse ${regId}: ${ret} Pfandflaschen zurück`);
-        }
-
-        // --- GRATIS AUSGABE ---
-        function syncGratisCustomInputVisibility() {
-            const wrap = document.getElementById('gratis-custom-wrap');
-            if (!wrap) return;
-            wrap.classList.toggle('hidden', selectedGratisReason !== 'Sonstiges');
-        }
-
-        function openGratisModal(productId) {
-            gratisProductId = productId;
-            const p = PRODUCTS.find(x => x.id === productId);
-            if (!p) return;
-            document.getElementById('gratis-modal-title').textContent = `${p.name} kostenlos`;
-            document.getElementById('btn-gratis-crate').textContent = `+1 Kasten gratis (${p.crateSize} Fl.)`;
-            const customInp = document.getElementById('gratis-custom-input');
-            if (customInp) customInp.value = '';
-            const curFree = appData.shared.free[p.id] || 0;
-            const undoBtn = document.getElementById('btn-gratis-undo');
-            undoBtn.disabled = curFree <= 0;
-            undoBtn.style.opacity = curFree <= 0 ? '0.45' : '1';
-            pickGratisReason(selectedGratisReason);
-            document.getElementById('gratis-modal').classList.add('open');
-        }
-
-        function closeGratisModal() {
-            document.getElementById('gratis-modal').classList.remove('open');
-            gratisProductId = null;
-        }
-
-        function pickGratisReason(reason) {
-            selectedGratisReason = reason;
-            document.querySelectorAll('#gratis-reasons .btn-reason').forEach(btn => {
-                const r = btn.getAttribute('data-reason');
-                if (r) btn.classList.toggle('active', r === reason);
-            });
-            syncGratisCustomInputVisibility();
-            if (reason === 'Sonstiges') {
-                const inp = document.getElementById('gratis-custom-input');
-                if (inp) setTimeout(() => inp.focus(), 20);
-            }
-        }
-
-        function applyGratis(deltaBottles) {
-            if (!gratisProductId) return;
-            const p = PRODUCTS.find(x => x.id === gratisProductId);
-            if (!p) return;
-            const cur = appData.shared.free[p.id] || 0;
-            if (deltaBottles < 0 && cur <= 0) return;
-            const actualDelta = deltaBottles < 0 ? -1 : deltaBottles;
-
-            appData.shared.free[p.id] = Math.max(0, cur + actualDelta);
-            const rKey = selectedGratisReason || 'Sonstiges';
-            appData.shared.freeByReason[rKey] = Math.max(0, (appData.shared.freeByReason[rKey] || 0) + actualDelta);
-
-            const customInp = document.getElementById('gratis-custom-input');
-            const customNote = (rKey === 'Sonstiges' && customInp) ? customInp.value.trim() : '';
-            if (customNote && actualDelta > 0) {
-                if (!Array.isArray(appData.shared.freeOtherNotes)) appData.shared.freeOtherNotes = [];
-                appData.shared.freeOtherNotes.push({
-                    note: customNote,
-                    productId: p.id,
-                    qty: actualDelta,
-                    ts: Date.now()
-                });
-            }
-
-            const delta = {
-                type: 'gratis',
-                productId: p.id,
-                qty: actualDelta,
-                reason: rKey,
-                note: customNote || undefined,
-                ts: Date.now()
-            };
-
-            closeGratisModal();
-            const labelReason = customNote ? `${rKey}: ${customNote}` : rKey;
-            recordAndSyncDelta(delta, `${actualDelta > 0 ? '+' : ''}${actualDelta} ${p.name} gratis (${labelReason})`);
-        }
-
-        function applyGratisCrate() {
-            if (!gratisProductId) return;
-            const p = PRODUCTS.find(x => x.id === gratisProductId);
-            if (!p) return;
-            applyGratis(p.crateSize);
-        }
-
-        // --- TAB 2: BERICHT & KASSENSTURZ ---
-        function getRegisterSoll(reg) {
-            return Math.round(((reg.startCash || 0) + (reg.drinksRevenue || 0) + (reg.pfandNew || 0) - (reg.pfandReturned || 0)) * 100) / 100;
-        }
-
-        function renderStats() {
-            let drinksRevAll = 0;
-            let pfandNewAll = 0;
-            let pfandRetAll = 0;
-            let bottlesSoldAll = 0;
-            let bottlesRetAll = 0;
-
-            [1, 2, 3, 4].forEach(id => {
-                const r = appData.shared.registers[id];
-                drinksRevAll += Number(r.drinksRevenue) || 0;
-                pfandNewAll += Number(r.pfandNew) || 0;
-                pfandRetAll += Number(r.pfandReturned) || 0;
-                bottlesSoldAll += Number(r.bottlesSold) || 0;
-                bottlesRetAll += Number(r.bottlesReturned) || 0;
-            });
-
-            const freeAll = PRODUCTS.reduce((s, p) => s + (appData.shared.free[p.id] || 0), 0);
-            const pfandSaldoEur = Math.round((pfandNewAll - pfandRetAll) * 100) / 100;
-            const totalRevAll = Math.round((drinksRevAll + pfandSaldoEur) * 100) / 100;
-            const openBottles = bottlesSoldAll - bottlesRetAll;
-            const fbr = appData.shared.freeByReason || {};
-            const notesList = Array.isArray(appData.shared.freeOtherNotes) ? appData.shared.freeOtherNotes : [];
-            const recentNotes = notesList.slice(-4).map(n => `${n.note} (${n.qty})`).join(', ');
-            const notesSuffix = recentNotes ? ` [${recentNotes}]` : '';
-
-            document.getElementById('kpi-total-revenue').textContent = fmtEur(totalRevAll);
-            document.getElementById('kpi-revenue-split').textContent = `${fmtEur(drinksRevAll)} Getränke • ${fmtEur(pfandSaldoEur)} Pfand-Saldo`;
-            document.getElementById('kpi-bottles-out').textContent = `${bottlesSoldAll} Fl.`;
-            document.getElementById('kpi-free-out').textContent = `davon ${freeAll} Fl. kostenlos (Sec: ${fbr['Security'] || 0}, Sani: ${fbr['Sanitäter'] || 0}, Gutschein: ${fbr['Helfer-Gutschein'] || 0}, Org/Edel: ${fbr['Org/Edelhelfer'] || 0}, Sonst.: ${fbr['Sonstiges'] || 0}${notesSuffix})`;
-            document.getElementById('kpi-open-pfand').textContent = `${openBottles} Fl. (${fmtEur(openBottles * PFAND_EUR)})`;
-            document.getElementById('kpi-pfand-detail').textContent = `${bottlesSoldAll} raus • ${bottlesRetAll} zurück`;
-
-            const regGrid = document.getElementById('registers-report-grid');
-            regGrid.innerHTML = '';
-            [1, 2, 3, 4].forEach(id => {
-                const r = appData.shared.registers[id];
-                const soll = getRegisterSoll(r);
-                const counted = r.countedCash;
-                let diffHtml = '<div class="reg-diff-line">Noch kein Ist-Bargeld gezählt</div>';
-
-                if (counted !== null && !isNaN(counted)) {
-                    const diff = Math.round((counted - soll) * 100) / 100;
-                    if (Math.abs(diff) < 0.005) {
-                        diffHtml = '<div class="reg-diff-line ok">Stimmt exakt (Differenz 0,00 &euro;)</div>';
-                    } else if (diff > 0) {
-                        diffHtml = `<div class="reg-diff-line over">Überschuss: +${fmtEur(diff)}</div>`;
-                    } else {
-                        diffHtml = `<div class="reg-diff-line under">Fehlbetrag: −${fmtEur(Math.abs(diff))}</div>`;
-                    }
-                }
-
-                const box = document.createElement('div');
-                box.className = 'reg-box' + (appData.activeRegister === id ? ' is-current' : '');
-                box.innerHTML = `
-                    <div class="reg-box-top">
-                        <span class="reg-box-name">Kasse ${id}${appData.activeRegister === id ? ' (aktiv)' : ''}</span>
-                        <span class="reg-box-soll">Soll: ${fmtEur(soll)}</span>
-                    </div>
-                    <div class="kpi-sub">Start-Wechselgeld: <strong>${fmtEur(r.startCash || 0)}</strong> &bull; Umsatz/Pfand-Saldo: <strong>${fmtEur((r.drinksRevenue || 0) + (r.pfandNew || 0) - (r.pfandReturned || 0))}</strong></div>
-                    <div style="margin-top:4px;">
-                        <label class="mini-field-label">Gez&auml;hltes Ist-Bargeld (&euro;)</label>
-                        <input type="number" step="0.50" min="0" value="${counted !== null ? counted : ''}" placeholder="0,00"
-                            onchange="setRegisterMoney(${id}, 'countedCash', this.value)" class="mini-money-input">
-                    </div>
-                    ${diffHtml}
-                `;
-                regGrid.appendChild(box);
-            });
-
-            const tbody = document.getElementById('report-stock-tbody');
-            tbody.innerHTML = PRODUCTS.map(p => {
-                const startCr = appData.shared.startCrates[p.id] || 0;
-                const startFl = startCr * p.crateSize;
-                const sold = appData.shared.sold[p.id] || 0;
-                const free = appData.shared.free[p.id] || 0;
-                const stock = getStockInfo(p);
-                const rem = stock.remaining;
-                const remStr = startCr === 0 && (sold + free) === 0
-                    ? '&ndash;'
-                    : (rem < 0 ? `<span style="color:#be123c;">${rem} Fl.</span>` : `${Math.floor(rem / p.crateSize)} K. + ${rem % p.crateSize} Fl. (${rem} Fl.)`);
-
-                return `
-                    <tr>
-                        <td>${p.icon} ${p.name} <span style="color:#64748b;font-size:11px;">(${p.crateSize}er)</span></td>
-                        <td class="num">${startCr} K. (${startFl} Fl.)</td>
-                        <td class="num">${sold} Fl.</td>
-                        <td class="num" style="color:#7e22ce;">${free} Fl.</td>
-                        <td class="num">${remStr}</td>
-                    </tr>
-                `;
-            }).join('');
-        }
-
-        // --- TAB 3: GRUNDBESTÄNDE ---
-        function renderBase() {
-            const cashGrid = document.getElementById('base-cash-grid');
-            cashGrid.innerHTML = '';
-            [1, 2, 3, 4].forEach(id => {
-                const r = appData.shared.registers[id];
-                const box = document.createElement('div');
-                box.className = 'reg-box' + (appData.activeRegister === id ? ' is-current' : '');
-                box.innerHTML = `
-                    <div class="reg-box-top">
-                        <span class="reg-box-name">Kasse ${id}</span>
-                        <span class="reg-box-soll">Start: ${fmtEur(r.startCash || 0)}</span>
-                    </div>
-                    <div>
-                        <label class="mini-field-label">Grundbestand Start-Wechselgeld (&euro;)</label>
-                        <input type="number" step="0.50" min="0" value="${r.startCash || ''}" placeholder="0,00"
-                            onchange="setRegisterMoney(${id}, 'startCash', this.value)" class="mini-money-input">
-                    </div>
-                `;
-                cashGrid.appendChild(box);
-            });
-
-            const tbody = document.getElementById('base-drinks-tbody');
-            tbody.innerHTML = PRODUCTS.map(p => {
-                const startCr = appData.shared.startCrates[p.id] || 0;
-                const startFl = startCr * p.crateSize;
-                return `
-                    <tr>
-                        <td>${p.icon} ${p.name}</td>
-                        <td style="color:#64748b;">${p.crateSize} Fl. / Kasten</td>
-                        <td class="num">
-                            <div class="crate-stepper">
-                                <button type="button" onclick="changeStartCrates('${p.id}', -1)" class="btn-c-step">&minus;</button>
-                                <input type="number" min="0" step="1" value="${startCr}" onchange="setStartCrates('${p.id}', this.value)" class="crate-num-input">
-                                <button type="button" onclick="changeStartCrates('${p.id}', 1)" class="btn-c-step">+</button>
-                            </div>
-                        </td>
-                        <td class="num">${startFl} Fl.</td>
-                    </tr>
-                `;
-            }).join('');
-        }
-
-        function changeStartCrates(productId, delta) {
-            const cur = appData.shared.startCrates[productId] || 0;
-            const next = Math.max(0, cur + delta);
-            setStartCrates(productId, next);
-        }
-
-        function setStartCrates(productId, val) {
-            const next = Math.max(0, parseInt(val, 10) || 0);
-            appData.shared.startCrates[productId] = next;
-            const delta = {
-                type: 'set_start_crates',
-                productId,
-                startCrates: next,
-                ts: Date.now()
-            };
-            if (activeTab === 'stats') renderStats();
-            if (activeTab === 'base') renderBase();
-            renderDrinks();
-            recordAndSyncDelta(delta, 'Start-Kästen aktualisiert');
-        }
-
-        function setRegisterMoney(regId, field, rawVal) {
-            const reg = appData.shared.registers[regId];
-            if (!reg) return;
-            const trimmed = String(rawVal).trim();
-            if (field === 'countedCash' && trimmed === '') {
-                reg.countedCash = null;
-            } else {
-                const parsed = parseFloat(trimmed.replace(',', '.'));
-                const cleanVal = (!isNaN(parsed) && parsed >= 0) ? Math.round(parsed * 100) / 100 : 0;
-                reg[field] = cleanVal;
-            }
-            const delta = {
-                type: 'set_register_money',
-                regId,
-                field,
-                value: reg[field],
-                ts: Date.now()
-            };
-            if (activeTab === 'stats') renderStats();
-            if (activeTab === 'base') renderBase();
-            recordAndSyncDelta(delta, `Kasse ${regId} aktualisiert`);
-        }
-
-        function resetPartyData() {
-            if (!confirm('Alle Grundbestände, Verkäufe, Gratis-Ausgaben und Kassensturz-Werte wirklich auf 0 setzen?')) return;
-            appData.shared = createDefaultSharedState();
-            appData.sync.pendingQueue = [];
-            const delta = { type: 'reset_all', ts: Date.now() };
-            saveState();
-            if (activeTab === 'stats') renderStats();
-            if (activeTab === 'base') renderBase();
-            renderDrinks();
-            updateSyncBadge();
-            pushFullSnapshotToFirebase(delta);
-            showToast('Alle Party-Daten auf 0 gesetzt');
-        }
-
-        // --- FIREBASE REST LIVE-SYNC ---
-        function getRoomUrl() {
-            const base = normalizeDbUrl(appData.sync.dbUrl);
-            const room = encodeURIComponent((appData.sync.room || 'uniparty').trim() || 'uniparty');
-            if (!base || !base.startsWith('https://')) return '';
-            if (base.includes('console.firebase.google.com')) return '';
-            return `${base}/rooms/${room}.json`;
-        }
-
-        function validateDbUrlInput(raw) {
-            const cleaned = normalizeDbUrl(raw);
-            if (!cleaned) {
-                return { ok: false, error: 'Bitte eine Firebase Realtime Database URL eingeben.' };
-            }
-            if (cleaned.includes('console.firebase.google.com')) {
-                return { ok: false, error: 'Das ist die Browser-Konsolen-URL (console.firebase.google.com), nicht die Datenbank-URL (.firebasedatabase.app).' };
-            }
-            if (!cleaned.startsWith('https://')) {
-                return { ok: false, error: 'Die URL muss mit https:// beginnen.' };
-            }
-            return { ok: true, url: cleaned };
-        }
-
-        function updateSyncBadge() {
-            const btn = document.getElementById('sync-status-btn');
-            const text = document.getElementById('sync-status-text');
-            const roomUrl = getRoomUrl();
-            const qLen = appData.sync.pendingQueue.length;
-
-            if (!roomUrl) {
-                btn.className = 'sync-status-btn';
-                text.textContent = 'Lokal (Sync einrichten)';
-            } else if (appData.sync.lastError) {
-                btn.className = 'sync-status-btn error';
-                text.textContent = `Sync-Fehler${qLen > 0 ? ` (${qLen} Puffer)` : ''}`;
-            } else if (qLen > 0) {
-                btn.className = 'sync-status-btn pending';
-                text.textContent = `Offline-Puffer (${qLen})`;
-            } else {
-                btn.className = 'sync-status-btn live';
-                text.textContent = `Live (${appData.sync.room || 'uniparty'})`;
-            }
-
-            updateDiagnosticsModal();
-        }
-
-        function updateDiagnosticsModal() {
-            const epEl = document.getElementById('diag-endpoint');
-            const stEl = document.getElementById('diag-status');
-            const errEl = document.getElementById('diag-error');
-            if (!epEl || !stEl || !errEl) return;
-
-            const roomUrl = getRoomUrl();
-            epEl.textContent = 'Endpunkt: ' + (roomUrl || 'kein gültiger https://-Datenbankpfad gesetzt');
-            stEl.textContent = 'Warteschlange: ' + (appData.sync.pendingQueue.length || 0) + ' Einträge';
-
-            if (appData.sync.lastError) {
-                errEl.className = 'diag-err';
-                errEl.textContent = 'Fehlerdetails: ' + appData.sync.lastError;
-            } else if (roomUrl && appData.sync.lastOkAt) {
-                errEl.className = 'diag-ok';
-                errEl.textContent = 'Letzter erfolgreicher Sync: ' + new Date(appData.sync.lastOkAt).toLocaleTimeString('de-DE');
-            } else {
-                errEl.className = '';
-                errEl.textContent = '';
-            }
-        }
-
-        function recordAndSyncDelta(delta, toastMsg) {
-            const roomUrl = getRoomUrl();
-            if (!roomUrl) {
-                saveState();
-                updateSyncBadge();
-                showToast(toastMsg);
-                return;
-            }
-
-            appData.sync.pendingQueue.push(delta);
-            saveState();
-            updateSyncBadge();
-            showToast(toastMsg);
-            flushSyncQueue();
-        }
-
-        function applyRemoteSnapshot(remote) {
-            if (!remote || typeof remote !== 'object') return;
-            const def = createDefaultSharedState();
-
-            PRODUCTS.forEach(p => {
-                def.startCrates[p.id] = Math.max(0, parseInt(remote.startCrates && remote.startCrates[p.id], 10) || 0);
-                def.sold[p.id] = Math.max(0, parseInt(remote.sold && remote.sold[p.id], 10) || 0);
-                def.free[p.id] = Math.max(0, parseInt(remote.free && remote.free[p.id], 10) || 0);
-            });
-
-            if (remote.freeByReason && typeof remote.freeByReason === 'object') {
-                Object.keys(def.freeByReason).forEach(k => {
-                    if (Object.prototype.hasOwnProperty.call(remote.freeByReason, k)) {
-                        def.freeByReason[k] = Math.max(0, parseInt(remote.freeByReason[k], 10) || 0);
-                    }
-                });
-            }
-            if (Array.isArray(remote.freeOtherNotes)) {
-                def.freeOtherNotes = remote.freeOtherNotes.slice(-100).map(item => ({
-                    note: String((item && item.note) || '').trim(),
-                    productId: String((item && item.productId) || ''),
-                    qty: Number((item && item.qty) || 0),
-                    ts: Number((item && item.ts) || Date.now())
-                })).filter(x => x.note);
-            }
-
-            [1, 2, 3, 4].forEach(id => {
-                const src = (remote.registers && (remote.registers[id] || remote.registers[String(id)])) || {};
-                def.registers[id] = {
-                    startCash: Math.max(0, Number(src.startCash) || 0),
-                    countedCash: (src.countedCash === null || src.countedCash === undefined || src.countedCash === '')
-                        ? null
-                        : Math.max(0, Number(src.countedCash) || 0),
-                    drinksRevenue: Number(src.drinksRevenue) || 0,
-                    pfandNew: Number(src.pfandNew) || 0,
-                    pfandReturned: Number(src.pfandReturned) || 0,
-                    bottlesSold: Number(src.bottlesSold) || 0,
-                    bottlesReturned: Number(src.bottlesReturned) || 0
-                };
-            });
-
-            def.updatedAt = Number(remote.updatedAt) || Date.now();
-            appData.shared = def;
-            saveState();
-            renderDrinks();
-            if (activeTab === 'stats') renderStats();
-            if (activeTab === 'base') renderBase();
-        }
-
-        function applyDeltaToSnapshot(snap, delta) {
-            if (!delta || typeof delta !== 'object') return;
-            if (delta.type === 'reset_all') {
-                const fresh = createDefaultSharedState();
-                Object.assign(snap, fresh);
-                return;
-            }
-            if (delta.type === 'sale') {
-                const reg = snap.registers[delta.regId] || snap.registers[String(delta.regId)];
-                if (delta.quantities) {
-                    Object.keys(delta.quantities).forEach(pid => {
-                        const q = Number(delta.quantities[pid]) || 0;
-                        if (q > 0) snap.sold[pid] = (snap.sold[pid] || 0) + q;
-                    });
-                }
-                if (reg) {
-                    reg.drinksRevenue = Math.round(((reg.drinksRevenue || 0) + (Number(delta.drinksRev) || 0)) * 100) / 100;
-                    reg.pfandNew = Math.round(((reg.pfandNew || 0) + (Number(delta.pfandNew) || 0)) * 100) / 100;
-                    reg.pfandReturned = Math.round(((reg.pfandReturned || 0) + (Number(delta.pfandRet) || 0)) * 100) / 100;
-                    reg.bottlesSold = (reg.bottlesSold || 0) + (Number(delta.bottles) || 0);
-                    reg.bottlesReturned = (reg.bottlesReturned || 0) + (Number(delta.returnedBottles) || 0);
-                }
-            } else if (delta.type === 'return') {
-                const reg = snap.registers[delta.regId] || snap.registers[String(delta.regId)];
-                if (reg) {
-                    reg.pfandReturned = Math.round(((reg.pfandReturned || 0) + (Number(delta.pfandRet) || 0)) * 100) / 100;
-                    reg.bottlesReturned = (reg.bottlesReturned || 0) + (Number(delta.returnedBottles) || 0);
-                }
-            } else if (delta.type === 'gratis') {
-                const qty = Number(delta.qty) || 0;
-                snap.free[delta.productId] = Math.max(0, (snap.free[delta.productId] || 0) + qty);
-                if (delta.reason && snap.freeByReason && Object.prototype.hasOwnProperty.call(snap.freeByReason, delta.reason)) {
-                    snap.freeByReason[delta.reason] = Math.max(0, (snap.freeByReason[delta.reason] || 0) + qty);
-                }
-                if (delta.note && qty > 0) {
-                    if (!Array.isArray(snap.freeOtherNotes)) snap.freeOtherNotes = [];
-                    snap.freeOtherNotes.push({
-                        note: String(delta.note).trim(),
-                        productId: delta.productId,
-                        qty,
-                        ts: Number(delta.ts) || Date.now()
-                    });
-                }
-            } else if (delta.type === 'set_start_crates') {
-                snap.startCrates[delta.productId] = Math.max(0, parseInt(delta.startCrates, 10) || 0);
-            } else if (delta.type === 'set_register_money') {
-                const reg = snap.registers[delta.regId] || snap.registers[String(delta.regId)];
-                if (reg && delta.field) {
-                    reg[delta.field] = delta.value;
-                }
-            }
-        }
-
-        function sanitizeFirebasePayload(obj) {
-            const seen = new WeakSet();
-            function walk(val) {
-                if (val === null || val === undefined) return null;
-                if (typeof val === 'number') {
-                    return Number.isFinite(val) ? val : 0;
-                }
-                if (typeof val === 'boolean' || typeof val === 'string') {
-                    return val;
-                }
-                if (Array.isArray(val)) {
-                    return val.map(item => walk(item));
-                }
-                if (typeof val === 'object') {
-                    if (seen.has(val)) return null;
-                    seen.add(val);
-                    const clean = {};
-                    Object.keys(val).forEach(rawKey => {
-                        const safeKey = String(rawKey).replace(/[$#\[\]/.]/g, '_').trim();
-                        if (!safeKey) return;
-                        const v = walk(val[rawKey]);
-                        if (v !== undefined) {
-                            clean[safeKey] = v;
-                        }
-                    });
-                    seen.delete(val);
-                    return clean;
-                }
-                return null;
-            }
-            return walk(obj);
-        }
-
-        async function pushFullSnapshotToFirebase() {
-            const roomUrl = getRoomUrl();
-            if (!roomUrl) return;
-            try {
-                appData.shared.updatedAt = Date.now();
-                const payload = sanitizeFirebasePayload(appData.shared);
-                const res = await fetch(roomUrl, {
-                    method: 'PUT',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
-                });
-                if (!res.ok) {
-                    const errText = await res.text().catch(() => '');
-                    throw new Error(`HTTP ${res.status}${errText ? ': ' + errText.slice(0, 120) : ''}`);
-                }
-                appData.sync.lastError = '';
-                appData.sync.lastOkAt = Date.now();
-                saveState();
-                updateSyncBadge();
-            } catch (e) {
-                appData.sync.lastError = e && e.message ? e.message : 'Netzwerkfehler bei PUT';
-                saveState();
-                updateSyncBadge();
-            }
-        }
-
-        async function flushSyncQueue() {
-            const roomUrl = getRoomUrl();
-            if (!roomUrl || isFlushingQueue || appData.sync.pendingQueue.length === 0) return;
-            isFlushingQueue = true;
-
-            try {
-                const getRes = await fetch(roomUrl, { cache: 'no-store' });
-                if (!getRes.ok) {
-                    const errText = await getRes.text().catch(() => '');
-                    throw new Error(`GET HTTP ${getRes.status}${errText ? ': ' + errText.slice(0, 120) : ''}`);
-                }
-                const currentRemote = await getRes.json();
-                const workingSnap = createDefaultSharedState();
-
-                if (currentRemote && typeof currentRemote === 'object') {
-                    PRODUCTS.forEach(p => {
-                        workingSnap.startCrates[p.id] = Math.max(0, parseInt(currentRemote.startCrates && currentRemote.startCrates[p.id], 10) || 0);
-                        workingSnap.sold[p.id] = Math.max(0, parseInt(currentRemote.sold && currentRemote.sold[p.id], 10) || 0);
-                        workingSnap.free[p.id] = Math.max(0, parseInt(currentRemote.free && currentRemote.free[p.id], 10) || 0);
-                    });
-                    if (currentRemote.freeByReason && typeof currentRemote.freeByReason === 'object') {
-                        Object.keys(workingSnap.freeByReason).forEach(k => {
-                            workingSnap.freeByReason[k] = Math.max(0, parseInt(currentRemote.freeByReason[k], 10) || 0);
-                        });
-                    }
-                    [1, 2, 3, 4].forEach(id => {
-                        const src = (currentRemote.registers && (currentRemote.registers[id] || currentRemote.registers[String(id)])) || {};
-                        workingSnap.registers[id] = {
-                            startCash: Math.max(0, Number(src.startCash) || 0),
-                            countedCash: (src.countedCash === null || src.countedCash === undefined || src.countedCash === '')
-                                ? null
-                                : Math.max(0, Number(src.countedCash) || 0),
-                            drinksRevenue: Number(src.drinksRevenue) || 0,
-                            pfandNew: Number(src.pfandNew) || 0,
-                            pfandReturned: Number(src.pfandReturned) || 0,
-                            bottlesSold: Number(src.bottlesSold) || 0,
-                            bottlesReturned: Number(src.bottlesReturned) || 0
-                        };
-                    });
-                }
-
-                const queueToApply = [...appData.sync.pendingQueue];
-                queueToApply.forEach(delta => applyDeltaToSnapshot(workingSnap, delta));
-                workingSnap.updatedAt = Date.now();
-
-                const payload = sanitizeFirebasePayload(workingSnap);
-                const putRes = await fetch(roomUrl, {
-                    method: 'PUT',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
-                });
-                if (!putRes.ok) {
-                    const errText = await putRes.text().catch(() => '');
-                    throw new Error(`PUT HTTP ${putRes.status}${errText ? ': ' + errText.slice(0, 120) : ''}`);
-                }
-
-                appData.sync.pendingQueue.splice(0, queueToApply.length);
-                appData.sync.lastError = '';
-                appData.sync.lastOkAt = Date.now();
-                appData.shared = workingSnap;
-                saveState();
-                renderDrinks();
-                if (activeTab === 'stats') renderStats();
-                if (activeTab === 'base') renderBase();
-                updateSyncBadge();
-            } catch (e) {
-                appData.sync.lastError = e && e.message ? e.message : 'Verbindung fehlgeschlagen';
-                saveState();
-                updateSyncBadge();
-            } finally {
-                isFlushingQueue = false;
-            }
-        }
-
-        async function pullRemoteNow() {
-            const roomUrl = getRoomUrl();
-            if (!roomUrl) return;
-            if (appData.sync.pendingQueue.length > 0) {
-                await flushSyncQueue();
-                return;
-            }
-            try {
-                const res = await fetch(roomUrl, { cache: 'no-store' });
-                if (!res.ok) {
-                    const errText = await res.text().catch(() => '');
-                    throw new Error(`GET HTTP ${res.status}${errText ? ': ' + errText.slice(0, 120) : ''}`);
-                }
-                const data = await res.json();
-                appData.sync.lastError = '';
-                appData.sync.lastOkAt = Date.now();
-                if (data && typeof data === 'object') {
-                    applyRemoteSnapshot(data);
-                } else {
-                    saveState();
-                    updateSyncBadge();
-                }
-            } catch (e) {
-                appData.sync.lastError = e && e.message ? e.message : 'Lesefehler';
-                saveState();
-                updateSyncBadge();
-            }
-        }
-
-        function startPolling() {
-            if (pollTimer) clearInterval(pollTimer);
-            pollTimer = setInterval(() => {
-                if (getRoomUrl()) {
-                    pullRemoteNow();
-                }
-            }, 2500);
-        }
-
-        function openSyncModal() {
-            document.getElementById('sync-url-input').value = appData.sync.dbUrl || '';
-            document.getElementById('sync-room-input').value = appData.sync.room || 'uniparty';
-            updateShareLinkBox();
-            updateDiagnosticsModal();
-            document.getElementById('sync-modal').classList.add('open');
-        }
-
-        function closeSyncModal() {
-            document.getElementById('sync-modal').classList.remove('open');
-        }
-
-        function saveSyncConfig() {
-            const rawUrl = document.getElementById('sync-url-input').value;
-            const check = validateDbUrlInput(rawUrl);
-            if (!check.ok) {
-                appData.sync.lastError = check.error;
-                saveState();
-                updateSyncBadge();
-                showToast(check.error);
-                return;
-            }
-
-            const room = document.getElementById('sync-room-input').value.trim() || 'uniparty';
-            appData.sync.dbUrl = check.url;
-            appData.sync.room = room;
-            appData.sync.lastError = '';
-            document.getElementById('sync-url-input').value = check.url;
-            saveState();
-            updateShareLinkBox();
-            updateSyncBadge();
-
-            if (appData.sync.pendingQueue.length > 0) {
-                flushSyncQueue();
-            } else {
-                pullRemoteNow();
-            }
-            showToast('Live-Sync verbunden');
-        }
-
-        async function testSyncWriteNow() {
-            const rawUrl = document.getElementById('sync-url-input').value;
-            const check = validateDbUrlInput(rawUrl);
-            if (!check.ok) {
-                appData.sync.lastError = check.error;
-                updateDiagnosticsModal();
-                showToast(check.error);
-                return;
-            }
-            const room = document.getElementById('sync-room-input').value.trim() || 'uniparty';
-            appData.sync.dbUrl = check.url;
-            appData.sync.room = room;
-
-            const testUrl = `${check.url}/rooms/${encodeURIComponent(room)}/_ping.json`;
-            try {
-                const res = await fetch(testUrl, {
-                    method: 'PUT',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ ok: true, at: Date.now(), ua: navigator.userAgent.slice(0, 50) })
-                });
-                if (!res.ok) {
-                    const txt = await res.text().catch(() => '');
-                    throw new Error(`HTTP ${res.status}${txt ? ': ' + txt.slice(0, 120) : ''}`);
-                }
-                appData.sync.lastError = '';
-                appData.sync.lastOkAt = Date.now();
-                saveState();
-                updateSyncBadge();
-                showToast('Schreibtest erfolgreich!');
-            } catch (e) {
-                appData.sync.lastError = e && e.message ? e.message : 'Schreibtest fehlgeschlagen';
-                saveState();
-                updateSyncBadge();
-                showToast('Schreibtest fehlgeschlagen – siehe Diagnose');
-            }
-        }
-
-        function disconnectSync() {
-            appData.sync.dbUrl = '';
-            appData.sync.pendingQueue = [];
-            appData.sync.lastError = '';
-            appData.sync.lastOkAt = null;
-            document.getElementById('sync-url-input').value = '';
-            saveState();
-            updateShareLinkBox();
-            updateSyncBadge();
-            showToast('Auf lokalen Modus gewechselt');
-        }
-
-        function updateShareLinkBox() {
-            const area = document.getElementById('share-link-area');
-            const txt = document.getElementById('share-link-text');
-            const roomUrl = getRoomUrl();
-            if (!roomUrl) {
-                area.classList.add('hidden');
-                return;
-            }
-            const baseHref = window.location.href.split('?')[0];
-            const shareUrl = `${baseHref}?db=${encodeURIComponent(normalizeDbUrl(appData.sync.dbUrl))}&room=${encodeURIComponent(appData.sync.room || 'uniparty')}`;
-            txt.textContent = shareUrl;
-            area.classList.remove('hidden');
-        }
-
-        function copyShareLink() {
-            const txt = document.getElementById('share-link-text').textContent;
-            if (!txt) return;
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(txt).then(() => showToast('Link kopiert')).catch(() => showToast('Link markieren & kopieren'));
-            } else {
-                showToast('Link markieren & kopieren');
-            }
-        }
-
-        // Initialisierung
-        loadState();
-        selectRegister(appData.activeRegister);
-        renderDrinks();
-        updateCheckout();
-        updateSyncBadge();
-        startPolling();
-        if (getRoomUrl()) {
-            pullRemoteNow();
-        }
-    </script>
-</body>
-</html>
+            const cur = parseFloat(String(inp
