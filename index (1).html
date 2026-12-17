@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Getr&auml;nke- &amp; Pfandrechner</title>
+    <style>
+        /* Basis-Reset & Mobile-Optimierung */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f1f5f9;
+            color: #0f172a;
+            min-height: 100vh;
+            min-height: 100dvh;
+            -webkit-text-size-adjust: 100%;
+            touch-action: manipulation;
+            overscroll-behavior-y: none;
+            line-height: 1.4;
+        }
+
+        button, input {
+            font-family: inherit;
+            touch-action: manipulation;
+        }
+
+        button {
+            border: none;
+            background: none;
+            cursor: pointer;
+            color: inherit;
+        }
+
+        button:active {
+            transform: scale(0.97);
+        }
+
+        .no-select {
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        /* --- HEADER --- */
+        .app-header {
+            background-color: #0f172a;
+            color: #ffffff;
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+            padding-top: max(10px, env(safe-area-inset-top));
+            padding-bottom: 10px;
+            padding-left: max(14px, env(safe-area-inset-left));
+            padding-right: max(14px, env(safe-area-inset-right));
+        }
+
+        .header-inner {
+            max-width: 1140px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .brand-wrap {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .brand-icon {
+            background-color: #f59e0b;
+            color: #020617;
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+
+        .brand-title {
+            font-size: 18px;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            line-height: 1.15;
+        }
+
+        .brand-subtitle {
+            font-size: 12px;
+            color: #94a3b8;
+            margin-top: 2px;
+        }
+
+        /* --- HAUPTLAYOUT --- */
+        .main-wrapper {
+            max-width: 1140px;
+            width: 100%;
+            margin: 0 auto;
+            padding-top: 16px;
+            padding-bottom: max(28px, env(safe-area-inset-bottom));
+            padding-left: max(12px, env(safe-area-inset-left));
+            padding-right: max(12px, env(safe-area-inset-right));
+        }
+
+        .pos-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.95fr);
+            gap: 16px;
+            align-items: start;
+        }
+
+        @media (max-width: 820px) {
+            .pos-layout {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+
+        .pos-left {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .section-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+
+        .section-heading {
+            font-size: 12.5px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: #475569;
+        }
+
+        .btn-clear-cart {
+            min-height: 36px;
+            padding: 6px 12px;
+            border-radius: 10px;
+            background-color: #e2e8f0;
+            color: #1e293b;
+            font-size: 12.5px;
+            font-weight: 800;
+        }
+
+        .btn-clear-cart:hover {
+            background-color: #cbd5e1;
+        }
+
+        /* --- GETRÄNKE-KARTEN --- */
+        .drinks-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        @media (max-width: 540px) {
+            .drinks-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+
+        .drink-card {
+            background-color: #ffffff;
+            border: 2px solid #e2e8f0;
+            border-radius: 15px;
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+            cursor: pointer;
+            transition: border-color 0.12s ease, background-color 0.12s ease;
+        }
+
+        .drink-card.has-qty {
+            background-color: #fffbeb;
+            border-color: #f59e0b;
+        }
+
+        .drink-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .drink-emoji-box {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+
+        .drink-name {
+            font-size: 15.5px;
+            font-weight: 900;
+            color: #0f172a;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .drink-meta {
+            font-size: 12px;
+            font-weight: 700;
+            color: #475569;
+        }
+
+        .stepper {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            background-color: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 11px;
+            padding: 3px;
+            flex-shrink: 0;
+        }
+
+        .btn-step {
+            min-width: 42px;
+            min-height: 42px;
+            border-radius: 9px;
+            font-size: 20px;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-step.minus {
+            background-color: #f1f5f9;
+            color: #0f172a;
+        }
+
+        .btn-step.minus.disabled {
+            color: #cbd5e1;
+            background-color: #f8fafc;
+        }
+
+        .btn-step.plus {
+            background-color: #0f172a;
+            color: #ffffff;
+        }
+
+        .step-val {
+            width: 28px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 900;
+            color: #94a3b8;
+        }
+
+        .step-val.active {
+            color: #0f172a;
+        }
+
+        /* Farbkodierung der Getränke */
+        .bg-amber  { background-color: #f59e0b; }
+        .bg-sky    { background-color: #0284c7; }
+        .bg-lime   { background-color: #65a30d; }
+        .bg-red    { background-color: #dc2626; }
+        .bg-orange { background-color: #ea580c; }
+        .bg-purple { background-color: #7e22ce; }
+        .bg-yellow { background-color: #ca8a04; }
+
+        /* --- PFAND-RÜCKGABE --- */
+        .pfand-card {
+            background-color: #ecfdf5;
+            border: 2px solid #6ee7b7;
+            border-radius: 15px;
+            padding: 13px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .pfand-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .pfand-title {
+            font-size: 15px;
+            font-weight: 900;
+            color: #064e3b;
+        }
+
+        .pfand-sub {
+            font-size: 12px;
+            color: #047857;
+            font-weight: 600;
+        }
+
+        .pfand-stepper {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background-color: #ffffff;
+            border: 1px solid #6ee7b7;
+            border-radius: 12px;
+            padding: 4px 6px;
+        }
+
+        .btn-pfand-plus {
+            min-width: 44px;
+            min-height: 44px;
+            border-radius: 9px;
+            background-color: #059669;
+            color: #ffffff;
+            font-size: 22px;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .pfand-num {
+            min-width: 40px;
+            text-align: center;
+            font-size: 22px;
+            font-weight: 900;
+            color: #047857;
+        }
+
+        .pfand-quick-btns {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .btn-p-quick {
+            min-height: 36px;
+            padding: 5px 11px;
+            border-radius: 9px;
+            background-color: #ffffff;
+            border: 1px solid #34d399;
+            color: #064e3b;
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .btn-p-quick.zero {
+            margin-left: auto;
+            background-color: #d1fae5;
+        }
+
+        /* --- RECHTE SPALTE (BERECHNUNG) --- */
+        .pos-right {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            position: sticky;
+            top: 74px;
+        }
+
+        @media (max-width: 820px) {
+            .pos-right {
+                position: static;
+            }
+        }
+
+        .checkout-card {
+            background-color: #ffffff;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 16px;
+            padding: 15px;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .checkout-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+        }
+
+        .checkout-title {
+            font-size: 15px;
+            font-weight: 900;
+            color: #0f172a;
+        }
+
+        .checkout-badge {
+            font-size: 11.5px;
+            font-weight: 800;
+            background-color: #f1f5f9;
+            color: #475569;
+            padding: 3px 9px;
+            border-radius: 999px;
+        }
+
+        .cart-list {
+            max-height: 200px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .cart-empty {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 13px;
+            padding: 12px 4px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13.5px;
+            font-weight: 700;
+            padding: 4px 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .calc-lines {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            font-size: 13px;
+            color: #334155;
+            border-top: 2px dashed #e2e8f0;
+            padding-top: 10px;
+        }
+
+        .calc-line {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .total-banner {
+            background-color: #0f172a;
+            color: #ffffff;
+            border-radius: 13px;
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .total-banner.payout {
+            background-color: #059669;
+        }
+
+        .total-banner-label {
+            font-size: 11.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: #94a3b8;
+        }
+
+        .total-banner.payout .total-banner-label {
+            color: #d1fae5;
+        }
+
+        .total-banner-amount {
+            font-size: 28px;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+        }
+
+        .change-box {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 13px;
+            padding: 11px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .change-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            font-weight: 800;
+            color: #475569;
+        }
+
+        .bills-row {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 5px;
+        }
+
+        .btn-bill {
+            min-height: 38px;
+            border-radius: 9px;
+            background-color: #ffffff;
+            border: 1px solid #cbd5e1;
+            font-size: 12.5px;
+            font-weight: 900;
+            color: #0f172a;
+        }
+
+        .btn-bill.exact {
+            background-color: #fef3c7;
+            border-color: #f59e0b;
+            color: #78350f;
+        }
+
+        .change-io {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .given-input {
+            width: 100%;
+            height: 42px;
+            border-radius: 10px;
+            border: 1.5px solid #cbd5e1;
+            background-color: #ffffff;
+            padding: 0 10px;
+            font-size: 16px;
+            font-weight: 900;
+            color: #0f172a;
+        }
+
+        .change-result {
+            text-align: right;
+            font-size: 19px;
+            font-weight: 900;
+            color: #64748b;
+        }
+
+        .change-result.ok {
+            color: #059669;
+        }
+
+        .change-result.warn {
+            color: #e11d48;
+            font-size: 15px;
+        }
+
+        .btn-reset-main {
+            width: 100%;
+            min-height: 54px;
+            border-radius: 14px;
+            background-color: #f59e0b;
+            border-bottom: 4px solid #d97706;
+            color: #020617;
+            font-size: 16.5px;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-reset-main:hover {
+            background-color: #fbbf24;
+        }
+
+        .btn-reset-main:disabled {
+            opacity: 0.55;
+            cursor: default;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- KOPFZEILE -->
+    <header class="app-header">
+        <div class="header-inner">
+            <div class="brand-wrap">
+                <div class="brand-icon" aria-hidden="true">&#127866;</div>
+                <div>
+                    <div class="brand-title">Getr&auml;nke- &amp; Pfandrechner</div>
+                    <div class="brand-subtitle">2,00 &euro; Pfand / Flasche &bull; Reiner Rechner (ohne Speicherung)</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- HAUPTBEREICH -->
+    <main class="main-wrapper">
+        <div class="pos-layout">
+            <!-- LINKE SPALTE: GETRÄNKE & PFAND -->
+            <div class="pos-left">
+                <section>
+                    <div class="section-top">
+                        <span class="section-heading">Getr&auml;nke antippen (+1)</span>
+                        <button type="button" onclick="resetAll()" class="btn-clear-cart">Bon leeren</button>
+                    </div>
+                    <div id="drinks-grid" class="drinks-grid"></div>
+                </section>
+
+                <section class="pfand-card">
+                    <div class="pfand-top">
+                        <div>
+                            <div class="pfand-title">Pfandr&uuml;ckgabe (Leergut)</div>
+                            <div class="pfand-sub">R&uuml;cknahme (<strong>&minus;2,00 &euro;</strong> / Flasche)</div>
+                        </div>
+                        <div class="pfand-stepper">
+                            <button type="button" onclick="changeReturn(-1)" class="btn-step minus" aria-label="Eine Pfandflasche weniger">&minus;</button>
+                            <span id="return-count" class="pfand-num">0</span>
+                            <button type="button" onclick="changeReturn(1)" class="btn-pfand-plus" aria-label="Eine Pfandflasche mehr">+</button>
+                        </div>
+                    </div>
+                    <div class="pfand-quick-btns">
+                        <button type="button" onclick="changeReturn(1)" class="btn-p-quick">+1</button>
+                        <button type="button" onclick="changeReturn(2)" class="btn-p-quick">+2</button>
+                        <button type="button" onclick="changeReturn(3)" class="btn-p-quick">+3</button>
+                        <button type="button" onclick="changeReturn(5)" class="btn-p-quick">+5</button>
+                        <button type="button" onclick="changeReturn(20)" class="btn-p-quick">+20</button>
+                        <button type="button" onclick="setReturnZero()" class="btn-p-quick zero">0</button>
+                    </div>
+                </section>
+            </div>
+
+            <!-- RECHTE SPALTE: BON & WECHSELGELD -->
+            <aside class="pos-right">
+                <section class="checkout-card">
+                    <div class="checkout-head">
+                        <span class="checkout-title">Aktuelle Berechnung</span>
+                        <span class="checkout-badge">Ohne Speicherung</span>
+                    </div>
+
+                    <div id="cart-list" class="cart-list">
+                        <div class="cart-empty">Noch keine Getr&auml;nke oder Pfand ausgew&auml;hlt.</div>
+                    </div>
+
+                    <div class="calc-lines">
+                        <div class="calc-line">
+                            <span>Getr&auml;nke (<span id="calc-bottles">0</span> Fl.):</span>
+                            <strong id="calc-drinks-eur">0,00 &euro;</strong>
+                        </div>
+                        <div class="calc-line">
+                            <span>Neues Pfand:</span>
+                            <strong id="calc-dep-new">+ 0,00 &euro;</strong>
+                        </div>
+                        <div class="calc-line">
+                            <span>Pfandr&uuml;ckgabe:</span>
+                            <strong id="calc-dep-ret">&minus; 0,00 &euro;</strong>
+                        </div>
+                    </div>
+
+                    <div id="total-banner" class="total-banner">
+                        <div>
+                            <div id="total-label" class="total-banner-label">Zu zahlen</div>
+                        </div>
+                        <div id="total-amount" class="total-banner-amount">0,00 &euro;</div>
+                    </div>
+
+                    <div class="change-box">
+                        <div class="change-top">
+                            <span>Wechselgeld</span>
+                            <button type="button" onclick="clearGiven()" style="text-decoration:underline;color:#64748b;">L&ouml;schen</button>
+                        </div>
+                        <div class="bills-row">
+                            <button type="button" onclick="setExactGiven()" class="btn-bill exact">Passend</button>
+                            <button type="button" onclick="addGiven(5)" class="btn-bill">+5 &euro;</button>
+                            <button type="button" onclick="addGiven(10)" class="btn-bill">+10 &euro;</button>
+                            <button type="button" onclick="addGiven(20)" class="btn-bill">+20 &euro;</button>
+                            <button type="button" onclick="addGiven(50)" class="btn-bill">+50 &euro;</button>
+                        </div>
+                        <div class="change-io">
+                            <input type="number" id="given-input" inputmode="decimal" step="0.50" min="0" placeholder="Gegeben &euro;" oninput="updateChange()" class="given-input">
+                            <div id="change-output" class="change-result">0,00 &euro;</div>
+                        </div>
+                    </div>
+
+                    <button type="button" id="btn-reset-main" onclick="resetAll()" class="btn-reset-main">
+                        <span>Neuer Gast / Zur&uuml;cksetzen</span>
+                    </button>
+                </section>
+            </aside>
+        </div>
+    </main>
+
+    <script>
+        // Pfand pro Flasche in Euro
+        const PFAND_EUR = 2.00;
+
+        // Getränkeliste mit aktualisierten Preisen aus der PDF-Tabelle
+        const PRODUCTS = [
+            { id: 'bier', name: 'Bier', price: 3.50, unitLabel: '0,5 l', color: 'bg-amber', icon: '&#127866;' },
+            { id: 'wasser', name: 'Wasser', price: 1.00, unitLabel: '0,5 l', color: 'bg-sky', icon: '&#128167;' },
+            { id: 'despo', name: 'Despo', price: 4.00, unitLabel: '0,33 l', color: 'bg-lime', icon: '&#127819;' },
+            { id: 'afri_cola', name: 'Afri Cola', price: 2.50, unitLabel: '0,5 l', color: 'bg-red', icon: '&#129380;' },
+            { id: 'bluna_orange', name: 'Bluna Orange', price: 2.50, unitLabel: '0,5 l', color: 'bg-orange', icon: '&#127818;' },
+            { id: 'afri_cola_mix', name: 'Afri Cola Mix', price: 2.50, unitLabel: '0,5 l', color: 'bg-purple', icon: '&#127865;' },
+            { id: 'apfelschorle', name: 'Apfelschorle', price: 2.50, unitLabel: '0,5 l', color: 'bg-yellow', icon: '&#127822;' }
+        ];
+
+        // Flüchtiger Zustand nur im Arbeitsspeicher (wird nirgends gespeichert)
+        const quantities = {};
+        PRODUCTS.forEach(p => { quantities[p.id] = 0; });
+        let returnedBottles = 0;
+        let currentGrandTotal = 0;
+
+        // Formatierung als Euro-Betrag im deutschen Format
+        function fmtEur(val) {
+            const num = Number(val) || 0;
+            const sign = num < 0 ? '−' : '';
+            return sign + Math.abs(num).toFixed(2).replace('.', ',') + ' €';
+        }
+
+        // Getränke-Karten rendern
+        function renderDrinks() {
+            const grid = document.getElementById('drinks-grid');
+            if (!grid) return;
+            grid.innerHTML = '';
+
+            PRODUCTS.forEach(p => {
+                const qty = quantities[p.id] || 0;
+                const card = document.createElement('div');
+                card.className = 'drink-card no-select' + (qty > 0 ? ' has-qty' : '');
+
+                card.addEventListener('click', (e) => {
+                    if (!e.target.closest('button')) {
+                        changeQty(p.id, 1);
+                    }
+                });
+
+                card.innerHTML = `
+                    <div class="drink-left">
+                        <div class="drink-emoji-box ${p.color}" aria-hidden="true">${p.icon}</div>
+                        <div>
+                            <div class="drink-name">${p.name}</div>
+                            <div class="drink-meta">${fmtEur(p.price)} (${p.unitLabel}) + 2,00 &euro; Pfand</div>
+                        </div>
+                    </div>
+                    <div class="stepper">
+                        <button type="button" onclick="changeQty('${p.id}', -1)" class="btn-step minus ${qty === 0 ? 'disabled' : ''}" aria-label="${p.name} minus 1">&minus;</button>
+                        <span class="step-val ${qty > 0 ? 'active' : ''}">${qty}</span>
+                        <button type="button" onclick="changeQty('${p.id}', 1)" class="btn-step plus" aria-label="${p.name} plus 1">+</button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Getränkemenge anpassen
+        function changeQty(productId, delta) {
+            const cur = quantities[productId] || 0;
+            const next = Math.max(0, cur + delta);
+            if (next !== cur) {
+                quantities[productId] = next;
+                renderDrinks();
+                updateCheckout();
+            }
+        }
+
+        // Pfandrückgabe anpassen
+        function changeReturn(delta) {
+            returnedBottles = Math.max(0, returnedBottles + delta);
+            document.getElementById('return-count').textContent = String(returnedBottles);
+            updateCheckout();
+        }
+
+        // Pfandrückgabe auf 0 setzen
+        function setReturnZero() {
+            returnedBottles = 0;
+            document.getElementById('return-count').textContent = '0';
+            updateCheckout();
+        }
+
+        // Kompletten Bon und Eingabefelder zurücksetzen
+        function resetAll() {
+            PRODUCTS.forEach(p => { quantities[p.id] = 0; });
+            returnedBottles = 0;
+            document.getElementById('return-count').textContent = '0';
+            document.getElementById('given-input').value = '';
+            renderDrinks();
+            updateCheckout();
+        }
+
+        // Rechte Berechnungs-Spalte aktualisieren
+        function updateCheckout() {
+            const list = document.getElementById('cart-list');
+            let bottles = 0;
+            let drinksSum = 0;
+            let html = '';
+
+            PRODUCTS.forEach(p => {
+                const q = quantities[p.id] || 0;
+                if (q > 0) {
+                    bottles += q;
+                    drinksSum += q * p.price;
+                    html += `<div class="cart-item"><span>${q}&times; ${p.name}</span><span>${fmtEur(q * p.price)}</span></div>`;
+                }
+            });
+
+            const depNew = bottles * PFAND_EUR;
+            const depRet = returnedBottles * PFAND_EUR;
+            const total = drinksSum + depNew - depRet;
+            currentGrandTotal = total;
+
+            if (bottles === 0 && returnedBottles === 0) {
+                list.innerHTML = '<div class="cart-empty">Noch keine Getr&auml;nke oder Pfand ausgew&auml;hlt.</div>';
+            } else {
+                if (returnedBottles > 0) {
+                    html += `<div class="cart-item" style="color:#047857;"><span>Pfandr&uuml;ckgabe (${returnedBottles} Fl.)</span><span>&minus;${fmtEur(depRet)}</span></div>`;
+                }
+                list.innerHTML = html;
+            }
+
+            document.getElementById('calc-bottles').textContent = String(bottles);
+            document.getElementById('calc-drinks-eur').textContent = fmtEur(drinksSum);
+            document.getElementById('calc-dep-new').textContent = '+ ' + fmtEur(depNew);
+            document.getElementById('calc-dep-ret').textContent = '− ' + fmtEur(depRet);
+
+            const banner = document.getElementById('total-banner');
+            const label = document.getElementById('total-label');
+            const amount = document.getElementById('total-amount');
+
+            if (total < 0) {
+                banner.className = 'total-banner payout';
+                label.textContent = 'Auszahlung';
+                amount.textContent = fmtEur(Math.abs(total));
+            } else {
+                banner.className = 'total-banner';
+                label.textContent = 'Zu zahlen';
+                amount.textContent = fmtEur(total);
+            }
+
+            const resetBtn = document.getElementById('btn-reset-main');
+            if (resetBtn) {
+                resetBtn.disabled = (bottles === 0 && returnedBottles === 0 && !document.getElementById('given-input').value.trim());
+            }
+
+            updateChange();
+        }
+
+        // Wechselgeld-Schnellbuttons
+        function setExactGiven() {
+            const inp = document.getElementById('given-input');
+            inp.value = currentGrandTotal > 0 ? currentGrandTotal.toFixed(2) : '0.00';
+            updateChange();
+        }
+
+        function addGiven(eur) {
+            const inp = document.getElementById('given-input');
+            const cur = parseFloat(String(inp.value).replace(',', '.')) || 0;
+            inp.value = (cur + eur).toFixed(2);
+            updateChange();
+        }
+
+        function clearGiven() {
+            document.getElementById('given-input').value = '';
+            updateChange();
+        }
+
+        // Rückgeld / Fehlbetrag berechnen
+        function updateChange() {
+            const raw = document.getElementById('given-input').value.trim();
+            const out = document.getElementById('change-output');
+            const resetBtn = document.getElementById('btn-reset-main');
+            const bottles = PRODUCTS.reduce((s, p) => s + (quantities[p.id] || 0), 0);
+
+            if (resetBtn) {
+                resetBtn.disabled = (bottles === 0 && returnedBottles === 0 && !raw);
+            }
+
+            const given = parseFloat(raw.replace(',', '.'));
+            if (!raw || isNaN(given)) {
+                out.textContent = '0,00 €';
+                out.className = 'change-result';
+                return;
+            }
+            const diff = Math.round((given - currentGrandTotal) * 100) / 100;
+            if (diff >= 0) {
+                out.textContent = fmtEur(diff);
+                out.className = 'change-result ok';
+            } else {
+                out.textContent = 'Fehlt ' + fmtEur(Math.abs(diff));
+                out.className = 'change-result warn';
+            }
+        }
+
+        // Initialisierung
+        renderDrinks();
+        updateCheckout();
+    </script>
+</body>
+</html>
